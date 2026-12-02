@@ -143,4 +143,54 @@ theorem unattested_free [Inhabited β] {e : α → F} {known : Known α β} (hf 
   · exact Factors.of_eq (fun f => if f = e far then b else Ĥ f) fun _ => rfl
   · simp [hfar p hp, h p hp]
 
+/-! ## Simultaneous freedom and identification -/
+
+/-- All unattested features can be assigned independently, not merely one
+at a time. The requested assignment is a function of the feature, so
+duplicate cases in a fiber cannot receive conflicting values. -/
+theorem unattested_assignment [Inhabited β] {e : α → F}
+    {known : Known α β} (hf : FactorsOn e known) (b : F → β) :
+    ∃ H : α → β, Factors H e ∧ Agrees H known ∧
+      ∀ x, (∀ p ∈ known, e p.1 ≠ e x) → H x = b (e x) := by
+  classical
+  obtain ⟨base, hb⟩ := factorsOn_iff_exists.1 hf
+  let g : F → β := fun f =>
+    if ∃ p ∈ known, e p.1 = f then base f else b f
+  refine ⟨g ∘ e, Factors.of_eq g (fun _ => rfl), ?_, ?_⟩
+  · intro p hp
+    have h : ∃ q ∈ known, e q.1 = e p.1 := ⟨p, hp, rfl⟩
+    change g (e p.1) = p.2
+    simp [g, h, hb p hp]
+  · intro x hx
+    have h : ¬ ∃ p ∈ known, e p.1 = e x := by
+      rintro ⟨p, hp, he⟩
+      exact hx p hp he
+    change g (e x) = b (e x)
+    simp [g, h]
+
+/-- On a consistent known list with two distinct answer values, every pair
+of factoring extensions agrees everywhere iff every reachable feature is
+attested. Unreachable features are deliberately not counted. -/
+theorem extensions_unique_iff_attested [Inhabited β] {e : α → F}
+    {known : Known α β} (hf : FactorsOn e known) {a b : β} (hab : a ≠ b) :
+    (∀ H J : α → β, Factors H e → Agrees H known →
+      Factors J e → Agrees J known → H = J) ↔
+      ∀ x : α, ∃ p ∈ known, e p.1 = e x := by
+  classical
+  constructor
+  · intro unique x
+    by_contra h
+    have missing : ∀ p ∈ known, e p.1 ≠ e x := by
+      intro p hp he
+      exact h ⟨p, hp, he⟩
+    obtain ⟨H, hH, ha, hv⟩ := unattested_free hf missing a
+    obtain ⟨J, hJ, hj, hw⟩ := unattested_free hf missing b
+    have eq := congrArg (fun f : α → β => f x) (unique H J hH ha hJ hj)
+    exact hab (hv.symm.trans (eq.trans hw))
+  · intro covered H J hH ha hJ hj
+    funext x
+    obtain ⟨p, hp, he⟩ := covered x
+    exact (qiyas_determined hH ha hp he.symm).trans
+      (qiyas_determined hJ hj hp he.symm).symm
+
 end Usul.Cat

@@ -137,6 +137,47 @@ theorem no_descent_of_fiber_counterexample
   intro h
   exact differentResult ((descends_iff_fiberConstant e j).mp h x y sameView)
 
+/-! ## Common sufficient view for a family of evaluators -/
+
+/-- Keep the exact key and every answer in a specified family. The answer
+type may itself be tagged to distinguish different questions. -/
+def familyView {X : Type u} {Key R : Type v} {I : Type w}
+    (κ : X → Key) (J : I → X → R) (x : X) : Key × (I → R) :=
+  (κ x, fun i => J i x)
+
+/-- A projection is sufficient for the family exactly when its fibers
+preserve the scope and every selected answer. -/
+theorem family_view_criterion
+    {X : Type u} {Y Key R : Type v} {I : Type w}
+    (e : X → Y) (κ : X → Key) (J : I → X → R) :
+    FiberConstant e (familyView κ J) ↔
+      FiberConstant e κ ∧ ∀ i, FiberConstant e (J i) := by
+  constructor
+  · intro h
+    refine ⟨?_, ?_⟩
+    · intro x y eq
+      exact congrArg Prod.fst (h x y eq)
+    · intro i x y eq
+      exact congrArg (fun p : Key × (I → R) => p.2 i) (h x y eq)
+  · rintro ⟨hk, hj⟩ x y eq
+    exact Prod.ext (hk x y eq) (funext fun i => hj i x y eq)
+
+/-- Universal property: every sufficient projection maps uniquely from its
+reachable image to the common view. No assertion of a minimal physical
+encoding, actual-history truth, or evidence admission follows. -/
+theorem family_view_universal
+    {X : Type u} {Y Key R : Type v} {I : Type w}
+    (e : X → Y) (κ : X → Key) (J : I → X → R)
+    (h : FiberConstant e κ ∧ ∀ i, FiberConstant e (J i)) :
+    ∃ g : Image e → Key × (I → R),
+      (∀ x, g (toImage e x) = familyView κ J x) ∧
+      ∀ g' : Image e → Key × (I → R),
+        (∀ x, g' (toImage e x) = familyView κ J x) → g' = g := by
+  obtain ⟨g, hg⟩ := (descends_iff_fiberConstant e (familyView κ J)).mpr
+    ((family_view_criterion e κ J).mpr h)
+  exact ⟨g, hg, fun g' hg' =>
+    descended_map_unique e g' g (fun x => (hg' x).trans (hg x).symm)⟩
+
 /-! ## A typed omission window counterexample
 
 Actions below have a deliberately small dependent signature: repayment takes
