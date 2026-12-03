@@ -8,6 +8,8 @@ The entry point of the Mathlib package. It lives beside the kernel, not inside i
 
 - **`UsulMathlib.Hukm`**: the ruling scale and its spans, read as Mathlib orders and intervals.
 
+- **`UsulMathlib.IDAIdentifiability`**: numerical cardinality bridge consuming the core indexing certificates.
+
 ## In one line
 
 One import that shows the kernel connects to Mathlib at the pinned revision.

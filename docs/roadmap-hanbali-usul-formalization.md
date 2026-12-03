@@ -884,6 +884,8 @@ grounded fingerprints. The ADR remains proposed.
 
 **Mathematical research track (2026-12-02, candidate):** the [IDA open-problem register](research/ida-open-problems.md) records the obligations derived from M9–M16 proof boundaries. IDA-01 advances simultaneous assignments, uniqueness, and a reachable-domain cardinality bridge in the downstream Mathlib package; IDA-03 advances the common sufficient-view criterion. Exact-head kernel replay and the axiom audit remain required before any status promotion.
 
+**IDA-01 follow-up (2026-12-02, candidate):** PRs #179 and #180 are merged; the downstream counting bridge now consumes the core explicit reachable-domain bijection. The new paired/fixed involution orbit fragment gives a conditional exact indexing theorem; general orbit decomposition and order-constrained interpretations remain open. Documentation companions and independent orbit controls are included. Exact-head replay remains required.
+
 ## 4. Dependency DAG
 
 ```mermaid

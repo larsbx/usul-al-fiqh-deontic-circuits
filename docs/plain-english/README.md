@@ -234,3 +234,12 @@ Pinned Mathlib bridge in `formal/lean-mathlib/`, outside the kernel build.
 | `UsulTest.Fixtures.Contracts` | [UsulTest/Fixtures/Contracts.md](UsulTest/Fixtures/Contracts.md) | pending |
 | `scripts.RunFixtures` | [scripts/RunFixtures.md](scripts/RunFixtures.md) | pending |
 | `Usul.Fixtures.TypingData` | [Usul/Fixtures/TypingData.md](Usul/Fixtures/TypingData.md) | pending |
+
+## IDA finite and constrained identification
+
+| Module | Companion | Doc |
+| --- | --- | --- |
+| `Usul.Cat.FactorCount` | [Usul/Cat/FactorCount.md](Usul/Cat/FactorCount.md) | pending |
+| `UsulTest.FactorCount` | [UsulTest/FactorCount.md](UsulTest/FactorCount.md) | pending |
+| `Usul.Cat.FactorDual` | [Usul/Cat/FactorDual.md](Usul/Cat/FactorDual.md) | pending |
+| `UsulMathlib.IDAIdentifiability` | [UsulMathlib/IDAIdentifiability.md](UsulMathlib/IDAIdentifiability.md) | pending |
