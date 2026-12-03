@@ -160,13 +160,14 @@ theorem unattested_assignment [Inhabited β] {e : α → F}
   · intro p hp
     have h : ∃ q ∈ known, e q.1 = e p.1 := ⟨p, hp, rfl⟩
     change g (e p.1) = p.2
-    simp [g, h, hb p hp]
+    simp only [g, if_pos h]
+    exact hb p hp
   · intro x hx
     have h : ¬ ∃ p ∈ known, e p.1 = e x := by
       rintro ⟨p, hp, he⟩
       exact hx p hp he
     change g (e x) = b (e x)
-    simp [g, h]
+    simp only [g, if_neg h]
 
 /-- On a consistent known list with two distinct answer values, every pair
 of factoring extensions agrees everywhere iff every reachable feature is
@@ -179,14 +180,15 @@ theorem extensions_unique_iff_attested [Inhabited β] {e : α → F}
   classical
   constructor
   · intro unique x
-    by_contra h
-    have missing : ∀ p ∈ known, e p.1 ≠ e x := by
-      intro p hp he
-      exact h ⟨p, hp, he⟩
-    obtain ⟨H, hH, ha, hv⟩ := unattested_free hf missing a
-    obtain ⟨J, hJ, hj, hw⟩ := unattested_free hf missing b
-    have eq := congrArg (fun f : α → β => f x) (unique H J hH ha hJ hj)
-    exact hab (hv.symm.trans (eq.trans hw))
+    by_cases h : ∃ p ∈ known, e p.1 = e x
+    · exact h
+    · have missing : ∀ p ∈ known, e p.1 ≠ e x := by
+        intro p hp he
+        exact h ⟨p, hp, he⟩
+      obtain ⟨H, hH, ha, hv⟩ := unattested_free hf missing a
+      obtain ⟨J, hJ, hj, hw⟩ := unattested_free hf missing b
+      have eq := congrArg (fun f : α → β => f x) (unique H J hH ha hJ hj)
+      exact False.elim (hab (hv.symm.trans (eq.trans hw)))
   · intro covered H J hH ha hJ hj
     funext x
     obtain ⟨p, hp, he⟩ := covered x
