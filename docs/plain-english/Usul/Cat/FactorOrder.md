@@ -1,0 +1,5 @@
+# Usul.Cat.FactorOrder in Plain English
+
+Source: [`formal/lean/Usul/Cat/FactorOrder.lean`](../../../../formal/lean/Usul/Cat/FactorOrder.lean)
+
+Candidate pending compiled replay. On a supplied preorder, a finite list of judgments admits an order-preserving extension exactly when all comparable attested pairs have compatible labels. The lower envelope is the least such extension, obtained by joining the labels below the point. Its bottom value when no labels exist is a mathematical extremum, not an admitted default. A value at a point is attainable exactly when it lies above all attested predecessor labels and below all attested successor labels, assuming baseline consistency. With a supplied order-reversing involution, first add dual labels at the paired points; order compatibility of the saturated list is necessary and sufficient for a joint order/involution extension. A median with mubah makes an ordinary extension equivariant and preserves the original labels. Testing an extra label after saturation gives exact pointwise attainability. None of these hypotheses identifies the correct actual act ordering or omission relation.

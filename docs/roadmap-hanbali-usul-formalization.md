@@ -886,6 +886,8 @@ grounded fingerprints. The ADR remains proposed.
 
 **IDA-01 follow-up (2026-12-02, candidate):** PRs #179 and #180 are merged; the downstream counting bridge now consumes the core explicit reachable-domain bijection. The new paired/fixed involution orbit fragment gives a conditional exact indexing theorem; general orbit decomposition and order-constrained interpretations remain open. Documentation companions and independent orbit controls are included. Exact-head replay remains required.
 
+**IDA-01 order follow-up (2026-12-02, candidate):** exact monotone extension feasibility, least extension, pointwise attainable values and joint order/involution feasibility by dual saturation are implemented in the dependency-free kernel. Independent finite replay is included; full joint cardinality and actual semantic profile hypotheses remain separate. No verified claim status changes.
+
 ## 4. Dependency DAG
 
 ```mermaid

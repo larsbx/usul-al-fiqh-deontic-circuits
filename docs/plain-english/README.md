@@ -243,3 +243,4 @@ Pinned Mathlib bridge in `formal/lean-mathlib/`, outside the kernel build.
 | `UsulTest.FactorCount` | [UsulTest/FactorCount.md](UsulTest/FactorCount.md) | pending |
 | `Usul.Cat.FactorDual` | [Usul/Cat/FactorDual.md](Usul/Cat/FactorDual.md) | pending |
 | `UsulMathlib.IDAIdentifiability` | [UsulMathlib/IDAIdentifiability.md](UsulMathlib/IDAIdentifiability.md) | pending |
+| `Usul.Cat.FactorOrder` | [Usul/Cat/FactorOrder.md](Usul/Cat/FactorOrder.md) | pending |
