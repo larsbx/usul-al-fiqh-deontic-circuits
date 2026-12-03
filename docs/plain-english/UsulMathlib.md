@@ -10,6 +10,8 @@ The entry point of the Mathlib package. It lives beside the kernel, not inside i
 
 - **`UsulMathlib.IDAIdentifiability`**: numerical cardinality bridge consuming the core indexing certificates.
 
+- **`UsulMathlib.IDAConstrainedCount`**: exact finite constrained-model branching recurrence, conditional on an exact feasibility predicate and covering inventory.
+
 ## In one line
 
 One import that shows the kernel connects to Mathlib at the pinned revision.

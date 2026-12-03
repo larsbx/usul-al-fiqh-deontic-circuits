@@ -888,6 +888,8 @@ grounded fingerprints. The ADR remains proposed.
 
 **IDA-01 order follow-up (2026-12-02, candidate):** exact monotone extension feasibility, least extension, pointwise attainable values and joint order/involution feasibility by dual saturation are implemented in the dependency-free kernel. Independent finite replay is included; full joint cardinality and actual semantic profile hypotheses remain separate. No verified claim status changes.
 
+**IDA-01 cardinal recurrence follow-up (2026-12-02, candidate):** the downstream Mathlib package now supplies a disjoint-branch cardinal recurrence and an exact covering-inventory search-count theorem conditional on an exact feasibility predicate, specialized to order-only and joint order/duality. A written chain-gap product and reversal-half formula have independent finite replay; their closed-form Lean proofs remain open. No verified claim status changes.
+
 ## 4. Dependency DAG
 
 ```mermaid

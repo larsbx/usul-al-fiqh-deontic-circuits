@@ -1,0 +1,5 @@
+# UsulMathlib.IDAConstrainedCount in Plain English
+
+Source: [`formal/lean-mathlib/UsulMathlib/IDAConstrainedCount.lean`](../../../formal/lean-mathlib/UsulMathlib/IDAConstrainedCount.lean)
+
+Candidate pending exact-head compiled replay. A constrained model is an actual function on the given finite domain satisfying its fixed constraint predicate and agreeing with all supplied labels. Partition these functions by the actual value at the next point. The tagged branches are disjoint and exhaustive; the inverse simply forgets the additional label. With a covering inventory and an exact feasibility test, the recurrence counts all models: incompatible branches contribute zero and a fully covered compatible leaf contributes exactly one. Repeated points do not introduce extra models. The monotone and joint monotone/equivariant instances use the existing order compatibility and dual saturation criteria. The cardinal recurrence uses Mathlib outside the dependency-free kernel. The independent Python replay does not establish Lean compilation or authority.
