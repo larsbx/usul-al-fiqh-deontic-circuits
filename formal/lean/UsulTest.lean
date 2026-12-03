@@ -21,6 +21,7 @@ import UsulTest.KernelContracts
 import UsulTest.Judgement
 import UsulTest.EncoderTypes
 import UsulTest.Cat
+import UsulTest.FactorCount
 import UsulTest.Obstructions
 import UsulTest.Interval
 import UsulTest.TaklifBehaviour
