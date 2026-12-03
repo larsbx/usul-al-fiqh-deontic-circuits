@@ -245,3 +245,5 @@ Pinned Mathlib bridge in `formal/lean-mathlib/`, outside the kernel build.
 | `UsulMathlib.IDAIdentifiability` | [UsulMathlib/IDAIdentifiability.md](UsulMathlib/IDAIdentifiability.md) | pending |
 | `Usul.Cat.FactorOrder` | [Usul/Cat/FactorOrder.md](Usul/Cat/FactorOrder.md) | pending |
 | `UsulMathlib.IDAConstrainedCount` | [UsulMathlib/IDAConstrainedCount.md](UsulMathlib/IDAConstrainedCount.md) | pending |
+| `Usul.Cat.FactorDetermine` | [Usul/Cat/FactorDetermine.md](Usul/Cat/FactorDetermine.md) | pending |
+| `UsulMathlib.IDAChainCount` | [UsulMathlib/IDAChainCount.md](UsulMathlib/IDAChainCount.md) | pending |

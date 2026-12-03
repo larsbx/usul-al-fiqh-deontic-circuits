@@ -890,6 +890,8 @@ grounded fingerprints. The ADR remains proposed.
 
 **IDA-01 cardinal recurrence follow-up (2026-12-02, candidate):** the downstream Mathlib package now supplies a disjoint-branch cardinal recurrence and an exact covering-inventory search-count theorem conditional on an exact feasibility predicate, specialized to order-only and joint order/duality. A written chain-gap product and reversal-half formula have independent finite replay; their closed-form Lean proofs remain open. No verified claim status changes.
 
+**IDA-01 determining sets and chain closed forms (2026-12-02, candidate):** the witness criterion and critical-point theorem under explicit extremal coverage are implemented; the downstream Mathlib layer adds sorted-word/multiset gap counting, product models, and full unattested reversal-half reconstruction. Finite-poset coverage, general attested-chain splitting, code transport and optimal joint dual determining sets remain obligations. Independent finite replay is included. No verified claim status changes.
+
 ## 4. Dependency DAG
 
 ```mermaid

@@ -229,8 +229,7 @@ theorem extend_restrict {n : Nat} (f : MirrorMaps n) :
   apply Fin.ext
   change halfValue (restrictHalf f) i = (f.val i).val
   by_cases hi : i.val < n/2
-  · rw [halfValue_left _ i hi]
-    rfl
+  · rw [halfValue_left _ i hi] <;> rfl
   · by_cases hr : (reversePoint i).val < n/2
     · rw [halfValue_right _ i hr]
       change 4-(f.val (reversePoint i)).val = (f.val i).val
@@ -255,8 +254,7 @@ theorem restrict_extend {n : Nat} (g : WeakMaps (n/2) 2) :
   funext i
   apply Fin.ext
   change halfValue g (embedHalf i) = (g.val i).val
-  rw [halfValue_left g (embedHalf i) (show (embedHalf i).val < n/2 from i.isLt)]
-  rfl
+  rw [halfValue_left g (embedHalf i) (show (embedHalf i).val < n/2 from i.isLt)] <;> rfl
 
 def mirrorEquiv (n : Nat) : MirrorMaps n ≃ WeakMaps (n/2) 2 where
   toFun := restrictHalf

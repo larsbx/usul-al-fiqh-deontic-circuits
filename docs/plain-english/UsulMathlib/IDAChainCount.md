@@ -1,0 +1,5 @@
+# UsulMathlib.IDAChainCount in Plain English
+
+Source: [`formal/lean-mathlib/UsulMathlib/IDAChainCount.lean`](../../../formal/lean-mathlib/UsulMathlib/IDAChainCount.lean)
+
+Candidate pending compiled replay. A monotone tuple is identified with its sorted word, then with a multiset of prescribed cardinality. Stars and bars gives choose(n+m,n) for n positions over m+1 order codes. The independent-gap product theorem counts a product of normalized gap models with fixed endpoints; a full arbitrary attested chain must still be split into and reconstructed from that product. The reversal-equivariant chain is reconstructed from a monotone lower-half map into three codes, using reflection on the right and the fixed middle code at the center. The candidate mirrorEquiv has both inverse laws and mirror_card counts the complete unattested reversal model. Codes indicate order, not quantities of reward or legal authority. Transport to actual Hukm via the order-preserving, involution-compatible code correspondence remains separate.

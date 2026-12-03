@@ -12,6 +12,7 @@ on:
       - 'scripts/check_ida_dual.py'
       - 'scripts/check_ida_order.py'
       - 'scripts/check_ida_model_count.py'
+      - 'scripts/check_ida_determining.py'
       - 'formal/lean/lean-toolchain'
       - 'formal/lean/Usul/**'
   push:
@@ -26,6 +27,7 @@ on:
       - 'scripts/check_ida_dual.py'
       - 'scripts/check_ida_order.py'
       - 'scripts/check_ida_model_count.py'
+      - 'scripts/check_ida_determining.py'
       - 'formal/lean/lean-toolchain'
       - 'formal/lean/Usul/**'
   workflow_dispatch:
@@ -49,6 +51,7 @@ jobs:
           python3 scripts/check_ida_dual.py
           python3 scripts/check_ida_order.py
           python3 scripts/check_ida_model_count.py
+          python3 scripts/check_ida_determining.py
       - run: make lean-mathlib
       - name: Retain compiled axiom inventory
         uses: actions/upload-artifact@v4

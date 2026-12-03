@@ -20,6 +20,8 @@ The category-theory layer of the kernel, gathered in one import. Its job is comp
 
 - **`Usul.Cat.FactorOrder`**: conditional order and joint involution extension and attainability criteria.
 
+- **`Usul.Cat.FactorDetermine`**: exact witnesses for determining sets, critical points and dual uniqueness.
+
 ## In one line
 
 One import brings in the whole category-theory specification layer.
