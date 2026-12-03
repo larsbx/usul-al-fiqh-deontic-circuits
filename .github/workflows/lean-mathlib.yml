@@ -9,6 +9,10 @@ on:
       - 'formal/lean-axiom-audit.lean'
       - 'formal/lean-mathlib/**'
       - 'formal/check-ida-identifiability.py'
+      - 'scripts/check_ida_dual.py'
+      - 'scripts/check_ida_order.py'
+      - 'scripts/check_ida_model_count.py'
+      - 'scripts/check_ida_determining.py'
       - 'formal/lean/lean-toolchain'
       - 'formal/lean/Usul/**'
   push:
@@ -20,6 +24,10 @@ on:
       - 'formal/lean-axiom-audit.lean'
       - 'formal/lean-mathlib/**'
       - 'formal/check-ida-identifiability.py'
+      - 'scripts/check_ida_dual.py'
+      - 'scripts/check_ida_order.py'
+      - 'scripts/check_ida_model_count.py'
+      - 'scripts/check_ida_determining.py'
       - 'formal/lean/lean-toolchain'
       - 'formal/lean/Usul/**'
   workflow_dispatch:
@@ -38,7 +46,12 @@ jobs:
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Independent interpretation counting controls
-        run: python3 formal/check-ida-identifiability.py
+        run: |
+          python3 formal/check-ida-identifiability.py
+          python3 scripts/check_ida_dual.py
+          python3 scripts/check_ida_order.py
+          python3 scripts/check_ida_model_count.py
+          python3 scripts/check_ida_determining.py
       - run: make lean-mathlib
       - name: Retain compiled axiom inventory
         uses: actions/upload-artifact@v4

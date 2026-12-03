@@ -15,6 +15,13 @@ The category-theory layer of the kernel, gathered in one import. Its job is comp
 - **`Usul.Cat.Carriers`**: Lean, TLA+ and Haskell as institutions on a shared Boolean fragment.
 - **`Usul.Cat.Typing`**: the category of typed encoders, built on the qāʿida types.
 
+- **`Usul.Cat.FactorCount`**: exact finite reachable-domain indexing.
+- **`Usul.Cat.FactorDual`**: conditional identification under a supplied involution orbit presentation.
+
+- **`Usul.Cat.FactorOrder`**: conditional order and joint involution extension and attainability criteria.
+
+- **`Usul.Cat.FactorDetermine`**: exact witnesses for determining sets, critical points and dual uniqueness.
+
 ## In one line
 
 One import brings in the whole category-theory specification layer.
