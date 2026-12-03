@@ -45,3 +45,8 @@ An ʿilla (effective cause) is valid exactly when the ruling factors through it:
 ## In one line
 
 An ʿilla is valid ⟺ the ruling factors through it, failure is a concrete naqḍ, and qiyās fixes a new case's ruling only when a known case shares its ʿilla.
+
+## 5. Identification of extensions (candidate pending compiled replay)
+
+- `unattested_assignment`: every assignment on unattested feature classes can be realized simultaneously in a factoring extension of consistent known cases.
+- `extensions_unique_iff_attested`: if at least two answer values differ, extensions are unique exactly when every reachable feature has a known case. Unreachable feature values are not counted. This is an abstract statement about supplied encodings, not validation of a juristic effective cause.
