@@ -1,15 +1,32 @@
-# IDA reachable interpretation counting
+# UsulMathlib.IDAIdentifiability in Plain English
 
-Source: [IDAIdentifiability.lean](../../../formal/lean-mathlib/UsulMathlib/IDAIdentifiability.lean).
+Source: [`formal/lean-mathlib/UsulMathlib/IDAIdentifiability.lean`](../../../formal/lean-mathlib/UsulMathlib/IDAIdentifiability.lean)
 
-Candidate, pending exact-head compiled replay. Extension is the subtype of functions on actual cases that factor through the supplied encoder and agree with supplied labels. FreeFeature is the subtype of reachable, unattested feature values. It excludes unused codomain labels.
+This module counts, with Mathlib's cardinalities, the ways to extend some known rulings to every case when a ruling may depend only on a case's features. `Usul.Cat.FactorCount` proves the same count without Mathlib. Its status in the [open-problem register](../../research/ida-open-problems.md) is candidate.
 
-* readFree_at: choice of representative is immaterial by factorization.
-* readFree_injective: agreement on all free features plus known labels fixes the full interpretation.
-* readFree_surjective: every assignment on the free reachable features extends, assuming consistent labels and an inhabited answer carrier.
-* extensionEquiv: the resulting bijection.
-* extension_card: finite cardinality is the answer-carrier size to the power of the free-feature count, with finiteness hypotheses.
-* extension_empty_of_inconsistent and extension_card_inconsistent: conflicting labels give an empty extension type and zero count.
-* hukm_card and hukm_extension_card: specialize to the actual five-constructor ruling type.
+## 1. Basic vocabulary
 
-This is mathematical compatibility only, not a source or juristic authorization theorem. The Mathlib package remains downstream of the dependency-free kernel.
+- **`Extension`**: a ruling on every actual case that depends only on the feature and agrees with the known rulings.
+- **`FreeFeature`**: a feature some case has and no known case has. Features no case has are left out.
+- **`readFree`**: the ruling an extension gives to each free feature.
+
+## 2. The theorems
+
+| Declaration | Plain English |
+| --- | --- |
+| `readFree_at` | Any case with the feature gives the same reading, so the choice of representative doesn't matter. |
+| `readFree_injective` | Two extensions that agree on the free features are the same. |
+| `readFree_surjective` | With consistent known rulings and at least one possible answer, every choice on the free features comes from an extension. |
+| `extensionEquiv` | So extensions match choices on the free features one to one. |
+| `extension_card` | Their number is (answers) to the power of (free features), both finite. |
+| `extension_empty_of_inconsistent`, `extension_card_inconsistent` | Conflicting known rulings leave no extension: the count is zero. |
+| `hukmEquiv`, `hukm_card` | There are five rulings. |
+| `hukm_extension_card` | With the five rulings the count is 5 to the power of the number of free features. |
+
+## 3. What it does not say
+
+This is mathematical compatibility only. It gives no source or juristic authority to any extension. The Mathlib package stays downstream of the dependency-free kernel.
+
+## In one line
+
+Consistent known rulings leave one free choice for each reachable feature nobody has ruled on, and conflicting ones leave nothing.

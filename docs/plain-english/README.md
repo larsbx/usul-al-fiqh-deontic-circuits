@@ -16,6 +16,7 @@ All the Docs are listed in one place in the [Plain-English Companions](https://c
 | `Usul.Cat.Deduction` | [Usul/Cat/Deduction.md](Usul/Cat/Deduction.md) | pending |
 | `Usul.Cat.Factor` | [Usul/Cat/Factor.md](Usul/Cat/Factor.md) | [doc](https://claude.ai/code/artifact/0a0d9669-2526-4689-8268-957d58f6a0bc) |
 | `Usul.Cat.Institution` | [Usul/Cat/Institution.md](Usul/Cat/Institution.md) | [doc](https://claude.ai/code/artifact/da69b13c-c1fb-4603-8005-7419cbe340f5) |
+| `Usul.Cat.FactorCount` | [Usul/Cat/FactorCount.md](Usul/Cat/FactorCount.md) | pending |
 | `Usul.Cat.IDASubstitution` | [Usul/Cat/IDASubstitution.md](Usul/Cat/IDASubstitution.md) | pending |
 | `Usul.Cat.IDAProjection` | [Usul/Cat/IDAProjection.md](Usul/Cat/IDAProjection.md) | pending |
 | `Usul.Cat.IDASemantics` | [Usul/Cat/IDASemantics.md](Usul/Cat/IDASemantics.md) | pending |
@@ -130,6 +131,7 @@ All the Docs are listed in one place in the [Plain-English Companions](https://c
 | `UsulTest.CommandSchemata` | [UsulTest/CommandSchemata.md](UsulTest/CommandSchemata.md) | [doc](https://claude.ai/code/artifact/8c28fca3-bfbc-4361-8e00-1aaa2615fd2a) |
 | `UsulTest.EncoderTypes` | [UsulTest/EncoderTypes.md](UsulTest/EncoderTypes.md) | [doc](https://claude.ai/code/artifact/491f3492-5e85-4d4a-91bd-f5ef3528c244) |
 | `UsulTest.ExtensionSemantics` | [UsulTest/ExtensionSemantics.md](UsulTest/ExtensionSemantics.md) | [doc](https://claude.ai/code/artifact/f0f56c09-8749-4b3a-bdc7-431e1e7c7772) |
+| `UsulTest.FactorCount` | [UsulTest/FactorCount.md](UsulTest/FactorCount.md) | pending |
 | `UsulTest.FatawaBank` | [UsulTest/FatawaBank.md](UsulTest/FatawaBank.md) | [doc](https://claude.ai/code/artifact/cd9ae887-c8bd-4371-ac5f-4d49e181e98a) |
 | `UsulTest.FatawaTakhrij` | [UsulTest/FatawaTakhrij.md](UsulTest/FatawaTakhrij.md) | [doc](https://claude.ai/code/artifact/9b7d38c3-56d5-43a4-87ef-3950faa37967) |
 | `UsulTest.FuruqTable` | [UsulTest/FuruqTable.md](UsulTest/FuruqTable.md) | [doc](https://claude.ai/code/artifact/03f21114-712f-4d23-9c47-dee0c71a8f1b) |
@@ -216,6 +218,7 @@ Pinned Mathlib bridge in `formal/lean-mathlib/`, outside the kernel build.
 | --- | --- | --- |
 | `UsulMathlib` | [UsulMathlib.md](UsulMathlib.md) | [doc](https://claude.ai/code/artifact/8606ce86-4078-4d8e-90a6-fb7ed9abaac0) |
 | `UsulMathlib.Hukm` | [UsulMathlib/Hukm.md](UsulMathlib/Hukm.md) | [doc](https://claude.ai/code/artifact/c527bab3-be81-48a8-8f55-cfeaa989ba30) |
+| `UsulMathlib.IDAIdentifiability` | [UsulMathlib/IDAIdentifiability.md](UsulMathlib/IDAIdentifiability.md) | pending |
 | `Usul.Typing.IDADerivation` | [Usul/Typing/IDADerivation.md](Usul/Typing/IDADerivation.md) | pending |
 | `UsulTest.IDADerivation` | [UsulTest/IDADerivation.md](UsulTest/IDADerivation.md) | pending |
 | `UsulTest.IDADerivationContracts` | [UsulTest/IDADerivationContracts.md](UsulTest/IDADerivationContracts.md) | pending |

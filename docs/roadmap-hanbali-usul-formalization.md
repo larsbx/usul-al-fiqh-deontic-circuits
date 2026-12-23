@@ -884,7 +884,7 @@ grounded fingerprints. The ADR remains proposed.
 
 ---
 
-**Mathematical research track (2026-12-02, candidate):** the [IDA open-problem register](research/ida-open-problems.md) records the obligations derived from M9–M16 proof boundaries. IDA-01 advances simultaneous assignments, uniqueness, and a reachable-domain cardinality bridge in the downstream Mathlib package; IDA-03 advances the common sufficient-view criterion. Exact-head kernel replay and the axiom audit remain required before any status promotion.
+**Mathematical research track (2026-12-02, candidate):** the [IDA open-problem register](research/ida-open-problems.md) records the obligations derived from M9–M16 proof boundaries. IDA-01 advances simultaneous assignments, uniqueness, and a reachable-domain cardinality bridge in the downstream Mathlib package; IDA-03 advances the common sufficient-view criterion. The Mathlib-free count `Usul.Cat.FactorCount` compiles since 2026-12-23: proof steps repaired, statements unchanged, companions added. Exact-head kernel replay and the axiom audit remain required before any status promotion.
 
 ## 4. Dependency DAG
 
