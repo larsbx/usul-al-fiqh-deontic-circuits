@@ -25,6 +25,7 @@ import Usul.Furuq
 import Usul.Seam
 import Usul.Tahara
 import Usul.Readings
+import Usul.Objectives
 import Usul.Typing
 import Usul.Typing.Encoders
 import Usul.Typing.Relations
