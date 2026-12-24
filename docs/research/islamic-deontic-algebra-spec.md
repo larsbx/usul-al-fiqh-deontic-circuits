@@ -103,6 +103,34 @@ consistency conditions, evidence revisions, temporal histories, and forgetting
 witnesses are required obligations, with explicit countermodels and acceptance
 criteria; this specification does not claim their implementation.
 
+### 9. Objectives
+
+A specification may include an **objectives spec**, against which derived rulings are
+audited. [`Usul.Objectives`](../../formal/lean/Usul/Objectives.lean) defines it.
+
+```text
+Spec     = { objectives with ranks, strict partial order, stance on istiṣlāḥ,
+             basis of each objective and each ordered pair }
+Basis    = sourced(locus) | stipulated(rationale)
+audit    : specs × ruling × annotations → coheres | tension | unsettled | outOfScope
+```
+
+- **Authority.** The audit follows inference (§5) and has no edge back into it. A finding is
+  not a ruling, a premise, or an admission. Tension opens a review of the annotation, the
+  encoding, a missing exception, the spec, or a real conflict.
+- **Uncertainty.** Annotations of what an act secures and harms are candidate data. Doubt is a
+  list of admissible annotations, and an open policy point a list of specs; a finding stands
+  only when every combination gives it. There are no scores.
+- **User-defined objectives.** A user writes a `Declaration`, which must be proved `lawful`:
+  every objective and every ordered pair has a basis, and the order is strict and transitive as
+  written. Added to a sourced spec, its objectives are unordered against the sourced ones, so
+  they decide only where no sourced interest counts, and never reverse a settled finding.
+  Stipulations in play are marked.
+- **Procedure.** Fix the spec before auditing, record its revision with the findings, and test
+  on rulings that were not used to choose it. The maqāṣid are themselves argued by induction
+  from the rulings, so agreement on those rulings is weak evidence. These steps are
+  requirements on use; no tool enforces them yet.
+
 [1]: https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/a52f1e492cd96cb82f08d190c19aad9ae6f2044c/formal/lean/Usul/Hukm.lean
 [2]: https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/a52f1e492cd96cb82f08d190c19aad9ae6f2044c/docs/architecture/judgement.md
 [3]: https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/a52f1e492cd96cb82f08d190c19aad9ae6f2044c/docs/architecture/hukm-interval-verdicts.md

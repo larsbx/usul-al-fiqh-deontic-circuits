@@ -29,8 +29,8 @@ def arrow {X Y V W : Type} (a : Bijection X Y) (b : Bijection V W) :
     Bijection (X → V) (Y → W) where
   forward f y := b.forward (f (a.backward y))
   backward g x := b.backward (g (a.forward x))
-  left_inv f := by funext x; rw [a.left_inv, b.left_inv]
-  right_inv g := by funext y; rw [a.right_inv, b.right_inv]
+  left_inv f := by funext x; simp only [a.left_inv, b.left_inv]
+  right_inv g := by funext y; simp only [a.right_inv, b.right_inv]
 
 end Bijection
 
@@ -85,7 +85,7 @@ noncomputable def freeBijection (e : α → F) (known : Known α β)
     ⟨fun r => if h : Attested known r then h.choose.2 else b ⟨r, h⟩, by
       intro p hp
       have h : Attested known (reach e p.1) := ⟨p, hp, rfl⟩
-      rw [dif_pos h]
+      simp only [dif_pos h]
       exact hf _ h.choose_spec.1 p hp h.choose_spec.2⟩
   refine ⟨restrict, extend, ?_, ?_⟩
   · intro g
@@ -99,8 +99,7 @@ noncomputable def freeBijection (e : α → F) (known : Known α β)
     · rw [dif_neg h]
   · intro b
     funext u
-    change (if h : Attested known u.val then h.choose.2 else b ⟨u.val, h⟩) = b u
-    rw [dif_neg u.property]
+    exact dif_neg u.property
 
 noncomputable def extensionBijection (e : α → F) (known : Known α β)
     (hf : FactorsOn e known) :
@@ -233,14 +232,7 @@ def hukmIndex : Bijection Hukm (Fin 5) where
   backward i := match i.val with
     | 0 => .haram | 1 => .makruh | 2 => .mubah | 3 => .mandub | _ => .wajib
   left_inv h := by cases h <;> rfl
-  right_inv i := by
-    apply Fin.ext
-    have hi := i.isLt
-    change (match (match i.val with
-      | 0 => Hukm.haram | 1 => Hukm.makruh | 2 => Hukm.mubah | 3 => Hukm.mandub | _ => Hukm.wajib) with
-      | .haram => 0 | .makruh => 1 | .mubah => 2 | .mandub => 3 | .wajib => 4) = i.val
-    have h : i.val = 0 ∨ i.val = 1 ∨ i.val = 2 ∨ i.val = 3 ∨ i.val = 4 := by omega
-    rcases h with h | h | h | h | h <;> simp [h]
+  right_inv i := by revert i; decide
 
 noncomputable def hukmExtensionCount (e : α → F) (known : Known α Hukm)
     (hf : FactorsOn e known) {n : Nat}
