@@ -1,5 +1,5 @@
 {
-  "policy": "IslamQA.info (founded and supervised by Muḥammad Ṣāliḥ al-Munajjid). The site's own offline dumps — the files its app and website download for offline reading — fetched into data/islamqa, which git ignores; © IslamQA, all rights reserved, so never committed or redistributed here. Answers are oracle labels for evaluation, not deontic authority.",
+  "policy": "IslamQA.info (founded and supervised by Muḥammad Ṣāliḥ al-Munajjid). The site's own offline dumps — the files its app and website download for offline reading — kept outside this repository and read from data/islamqa, which git ignores; © IslamQA, all rights reserved, so never committed or redistributed here. Answers are oracle labels for evaluation, not deontic authority.",
   "dump": {
     "base": "https://files.zadapps.info/m.islamqa.info",
     "manifest": "dumps/manifest.json",

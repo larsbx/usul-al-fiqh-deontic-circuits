@@ -1,0 +1,29 @@
+name: IslamQA answers
+description: Check out the pinned Arabic answers from the private data repository. Not cached, because pull requests from forks can read caches.
+
+inputs:
+  ssh-key:
+    description: Read-only deploy key for larsbx/usul-islamqa-data
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Require the deploy key
+      shell: bash
+      env:
+        KEY: ${{ inputs.ssh-key }}
+      run: |
+        [ -n "$KEY" ] || { echo "::error::The ISLAMQA_DATA_KEY secret is not set for this run. See docs/architecture/fatawa-oracle.md."; exit 1; }
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: larsbx/usul-islamqa-data
+        ref: 5d740428bbc8b01514e8cedd958c0c99a3326e03
+        ssh-key: ${{ inputs.ssh-key }}
+        persist-credentials: false
+        path: .cache/islamqa-data
+        sparse-checkout: answers/islamqa-ar.jsonl.gz
+        sparse-checkout-cone-mode: false
+    - name: Put the answers where the pipeline reads them
+      shell: bash
+      run: install -D .cache/islamqa-data/answers/islamqa-ar.jsonl.gz data/islamqa/answers/islamqa-ar.jsonl.gz

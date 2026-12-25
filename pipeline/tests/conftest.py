@@ -79,8 +79,8 @@ def swipl(request):
 
 @pytest.fixture(scope="session")
 def islamqa_answers(request) -> Path:
-    """The Arabic IslamQA answers, built locally by `make fatawa`; never committed."""
-    _require("islamqa", ANSWERS.exists() and ANSWERS.stat().st_size > 1000, "IslamQA answers not fetched (make fatawa)", request)
+    """The Arabic IslamQA answers, kept in a private repository; never committed here."""
+    _require("islamqa", ANSWERS.exists() and ANSWERS.stat().st_size > 1000, "IslamQA answers absent (docs/architecture/fatawa-oracle.md)", request)
     from usul_corpus.signature_routing import ANSWERS_SHA256
     with ANSWERS.open("rb") as fh:
         digest = hashlib.file_digest(fh, "sha256").hexdigest()
