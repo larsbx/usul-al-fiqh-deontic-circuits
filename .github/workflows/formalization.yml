@@ -32,18 +32,15 @@ jobs:
           swipl --version
       - name: Replay committed Python and Prolog artifacts (no skips)
         run: make integration
-      - name: Key the IslamQA answers by their LFS pointer
-        id: answers
-        run: echo "key=islamqa-ar-$(git rev-parse HEAD:data/islamqa/answers/islamqa-ar.jsonl.gz)" >> "$GITHUB_OUTPUT"
       - name: Restore the IslamQA answers
         id: answers-cache
         uses: actions/cache@v4
         with:
           path: data/islamqa/answers/islamqa-ar.jsonl.gz
-          key: ${{ steps.answers.outputs.key }}
-      - name: Fetch the IslamQA answers (Git LFS)
+          key: islamqa-ar-${{ hashFiles('corpus/fatawa/sources.json', 'pipeline/usul_corpus/fatawa.py') }}
+      - name: Fetch the IslamQA answers from their publisher (pinned by sha256)
         if: steps.answers-cache.outputs.cache-hit != 'true'
-        run: git lfs pull --include=data/islamqa/answers/islamqa-ar.jsonl.gz
+        run: cd pipeline && python -m usul_corpus fatawa --lang ar
       - name: Replay external-source routing and quotation checks (no skips)
         run: make integration-external
       # Witness bytes are judged against corpus/lock.json and the research collation receipts,

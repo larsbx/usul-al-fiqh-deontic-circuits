@@ -3,9 +3,9 @@
 `make labels` turns the Arabic IslamQA answers ([fatawa-oracle.md](fatawa-oracle.md)) into **candidate** labels for training the oracle. The rules are lexical and auditable. Each label names the passage it was read from and the cue that decided it. Nothing here is a reviewed ruling.
 
 ```text
-data/islamqa/answers/islamqa-ar.jsonl.gz ──make labels──▶ data/islamqa/labels/islamqa-ar.labels.jsonl.gz   (LFS, byte-deterministic)
+data/islamqa/answers/islamqa-ar.jsonl.gz ──make labels──▶ data/islamqa/labels/islamqa-ar.labels.jsonl.gz   (local, byte-deterministic)
                                                        ├▶ corpus/fatawa/labels_report.json                (counts)
-                                                       └▶ corpus/fatawa/review/labels-sample.jsonl         (25 per class, gold: null)
+                                                       └▶ data/islamqa/review/labels-sample.jsonl          (local; 25 per class, gold: null)
 ```
 
 ## Record
@@ -71,7 +71,7 @@ Implications for training:
 
 ## Review
 
-[`corpus/fatawa/review/labels-sample.jsonl`](../../corpus/fatawa/review/labels-sample.jsonl) holds 25 answers per class plus 25 unlabelled ones, chosen deterministically, each with the bank's verdict and a review `priority` (see below). Fill `gold` (a `Hukm` value, or `"none"`) and `note`, `high` priority first. This is the human gold set that the precision figures above should be replaced with.
+`data/islamqa/review/labels-sample.jsonl` (local, because it carries source passages) holds 25 answers per class plus 25 unlabelled ones, chosen deterministically, each with the bank's verdict and a review `priority` (see below). Fill `gold` (a `Hukm` value, or `"none"`) and `note`, `high` priority first. This is the human gold set that the precision figures above should be replaced with.
 
 
 ## Bank review (`make bank-review`)

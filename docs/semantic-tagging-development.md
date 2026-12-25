@@ -12,8 +12,9 @@ references and never enter the tagger. The complete Arabic archive must match
 SHA-256 `621fcd30c854a45407a5c303de8656c402eab4c59abde884a06038348ffbb205`
 and 54,803,328 bytes before generation.
 
-Each proposed span records its source ID, exact text hash, Unicode character
-offsets and verbatim quote. Literal Arabic condition, exception, negation,
+Each proposed span records its source ID, exact text hash and Unicode character
+offsets. The quoted words are not stored: the text is © IslamQA, and the offsets
+recover them exactly from the pinned archive. Literal Arabic condition, exception, negation,
 omission and time markers supply annotation aids. They do not resolve meaning,
 scope or semantic roles: all role values remain explicitly unknown. No encoder
 fact is inferred and no kernel is executed during workset generation.
@@ -34,9 +35,10 @@ The existing scholarly and formal acceptance gates remain necessary.
 
 ## Reproduce
 
-From the repository root with the pinned Arabic archive materialized:
+From the repository root (the first command fetches the pinned Arabic archive):
 
 ```sh
+(cd pipeline && python -m usul_corpus fatawa --lang ar)
 PYTHONPATH=pipeline python -m usul_corpus.semantic_tags . corpus/fatawa/semantic-tags-development.json
 PYTHONPATH=pipeline python -m usul_corpus.semantic_tags . corpus/fatawa/semantic-tags-development.json --check
 PYTHONPATH=pipeline python -m usul_corpus.semantic_propositions .

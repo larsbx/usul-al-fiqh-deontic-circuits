@@ -1,7 +1,7 @@
 {
   "status": "candidate",
   "source_sha256": "621fcd30c854a45407a5c303de8656c402eab4c59abde884a06038348ffbb205",
-  "annotations_sha256": "63e4874d2dd87d622df23726a33957b01490925cc373d178ba5374b5c6959089",
+  "annotations_sha256": "5ef9f1132e4d7a8b4290357e00548bc541ea06c67f3d736ae10f6525090c5aab",
   "annotated_questions": 53,
   "available_questions": 53,
   "propositions": 365,

@@ -99,13 +99,15 @@ def _source_text(ts) -> dict[str, str]:
     return {i: tr.routing._text(r) for i, r in tr.routing._records(ROOT / "corpus", units).items()}
 
 
-# IslamQA's own text is the separately pinned LFS archive: its receipts replay in the external gate.
+# IslamQA's own text is the separately pinned archive: its receipts replay in the external gate.
 RECEIPTED = [pytest.param(ts, marks=pytest.mark.external_source) if ts.name.startswith("islamqa") else ts for ts in SETS]
 
 
 @pytest.mark.parametrize("ts", RECEIPTED, ids=ids)
-def test_every_fact_is_receipted_by_a_verbatim_quote_of_its_own_text(ts):
+def test_every_fact_is_receipted_by_a_verbatim_quote_of_its_own_text(ts, request):
     """Replay: each settled fact can be re-checked against the text it was read from."""
+    if ts.name.startswith("islamqa"):
+        request.getfixturevalue("islamqa_answers")
     text = _source_text(ts)
     bad = [(a["answer"], q) for a in _data(ts)["answers"] for s in a["situations"] for q in s["evidence"].values()
            if q not in text[a["answer"]]]

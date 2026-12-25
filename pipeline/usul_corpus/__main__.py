@@ -611,7 +611,7 @@ def cmd_signature(_: argparse.Namespace) -> int:
 
 
 def cmd_fatawa(args: argparse.Namespace) -> int:
-    """Pinned IslamQA snapshot (committed under data/islamqa/raw, fetched if absent) → answers, sha256-checked."""
+    """Pinned IslamQA snapshot (local under data/islamqa/raw, fetched if absent) → answers, sha256-checked."""
     import gzip
 
     raw = ISLAMQA / "raw"
@@ -631,7 +631,7 @@ def cmd_fatawa(args: argparse.Namespace) -> int:
 
 
 def cmd_labels(_: argparse.Namespace) -> int:
-    """Arabic answers → candidate labels (LFS) + counts report and a stratified review sample (committed)."""
+    """Arabic answers → candidate labels and a stratified review sample (local) + counts report (committed)."""
     import gzip
 
     with gzip.open(ISLAMQA / "answers" / "islamqa-ar.jsonl.gz", "rt", encoding="utf-8") as f:
@@ -640,7 +640,7 @@ def cmd_labels(_: argparse.Namespace) -> int:
     write_jsonl_gz(ISLAMQA / "labels" / "islamqa-ar.labels.jsonl.gz", labels)
     rep = report(labels)
     _dump(CORPUS / "fatawa" / "labels_report.json", rep)
-    review = CORPUS / "fatawa" / "review" / "labels-sample.jsonl"
+    review = ISLAMQA / "review" / "labels-sample.jsonl"
     old = [json.loads(l) for l in review.read_text(encoding="utf-8").splitlines()] if review.exists() else []
     sample = merge_review(review_sample(labels, {r["id"]: r["title"] for r in recs}), old)
     review.parent.mkdir(parents=True, exist_ok=True)
@@ -650,7 +650,7 @@ def cmd_labels(_: argparse.Namespace) -> int:
 
 
 def cmd_bank_review(_: argparse.Namespace) -> int:
-    """Bank verdict per candidate label (LFS), English cross-check report, triage of the review sample (gold stays human)."""
+    """Bank verdict per candidate label (local), English cross-check report, triage of the review sample (gold stays human)."""
     import gzip
 
     def read(p: Path) -> list[dict]:
@@ -688,7 +688,7 @@ def cmd_bank_review(_: argparse.Namespace) -> int:
     _dump(CORPUS / "fatawa" / "bank_review_report.json", rep)
 
     by_id = {v["id"]: v for v in verdicts}
-    review = CORPUS / "fatawa" / "review" / "labels-sample.jsonl"
+    review = ISLAMQA / "review" / "labels-sample.jsonl"
     sample = [json.loads(l) for l in review.read_text(encoding="utf-8").splitlines()]
     for x in sample:
         v = by_id[x["id"]]
@@ -701,7 +701,7 @@ def cmd_bank_review(_: argparse.Namespace) -> int:
 
 
 def cmd_oracle(_: argparse.Namespace) -> int:
-    """Weighted training set (LFS) and baseline oracle report on dev and test (question text only)."""
+    """Weighted training set (local) and baseline oracle report on dev and test (question text only)."""
     import gzip
     from collections import Counter
 

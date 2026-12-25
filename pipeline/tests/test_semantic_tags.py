@@ -39,7 +39,7 @@ def test_complete_reviewed_map_executes_strictly_typed_mirror():
 
 
 def test_forged_duplicate_and_unreviewed_evidence_is_rejected():
-    bad = observation(); bad["evidence"]["quote"] = "مزور"
+    bad = observation(); bad["evidence"]["text_sha256"] = tags.digest("مزور")
     with pytest.raises(ValueError):
         tags.admit("doubled", [bad], "q", "دليل")
     with pytest.raises(ValueError, match="duplicate"):

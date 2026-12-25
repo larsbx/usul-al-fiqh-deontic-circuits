@@ -1,0 +1,22 @@
+Usul al-Fiqh Deontic Circuits
+
+The Apache License 2.0 in LICENSE covers this project's own work only. It does
+not cover the third-party material below, which stays under its owners' terms.
+Nothing here grants rights to that material.
+
+- IslamQA answers: (c) IslamQA, all rights reserved. They are not distributed
+  here; the pipeline fetches them from the publisher into data/islamqa/, which
+  git ignores. Annotations cite them by ID, text hash and character offsets.
+  Short quotations remain in corpus/fatawa/takhrij/ and corpus/typing/.
+- corpus/texts/ : witness texts from OpenITI, offered under CC BY-NC-SA 4.0
+  (https://creativecommons.org/licenses/by-nc-sa/4.0/). Edition rights may also
+  apply; see corpus/texts/README.md.
+- corpus/ocr/ and the source text in corpus/records/ : taken from published
+  editions and scans. corpus/registry.json records what is known of the rights
+  in each witness.
+- Quran text in corpus/nusus/ and wherever else it is quoted: Tanzil Quran Text
+  (Simple, Version 1.1), Copyright (C) 2007-2026 Tanzil Project, License:
+  Creative Commons Attribution 3.0. Quoted verbatim and unchanged; source and
+  updates: https://tanzil.net
+- Passages quoted from any other source, wherever they appear in this
+  repository.

@@ -5,7 +5,7 @@ the IslamQA app and website download for offline reading, listed in
 ``{base}/dumps/manifest.json``. Each line is an event ``{op, type, data}``; a
 snapshot is all ``created``, later deltas also ``updated``/``deleted``. Folding
 the events gives the current database; answers are then flattened to records.
-Dumps and records are committed under ``data/islamqa`` (Git LFS; private repo).
+Dumps and records stay local under ``data/islamqa`` (git-ignored; © IslamQA).
 """
 
 from __future__ import annotations

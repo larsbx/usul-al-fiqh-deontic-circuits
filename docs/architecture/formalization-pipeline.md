@@ -145,10 +145,11 @@ of an earlier pin) is fetched again; without it, that file fails. CI caches
 page) is fetched once, resuming from its `.part` checkpoint if a run stops; a
 checkpoint resumes only under the pin it was started for (`.part.pin`).
 
-Tests that need SWI-Prolog or the IslamQA answers (Git LFS) take the `swipl` and
+Tests that need SWI-Prolog or the IslamQA answers (`make fatawa`) take the `swipl` and
 `islamqa_answers` fixtures (`pipeline/tests/conftest.py`): skipped where absent,
 a failure where `USUL_REQUIRE` names them. CI sets `USUL_REQUIRE=swipl,islamqa`,
-installs SWI-Prolog in the corpus job and pulls (then caches) the one LFS file.
+installs SWI-Prolog in the corpus job, and fetches the pinned Arabic dump from its
+publisher (then caches the answers built from it).
 
 The same job also runs two focused integration gates on Ubuntu 24.04 with
 `swi-prolog-nox` (SWI 9+; locally replayed with 9.0.4):
@@ -157,7 +158,7 @@ The same job also runs two focused integration gates on Ubuntu 24.04 with
   routing reports, proposals, generated Prolog situations and routing index. It
   needs no downloaded witness or IslamQA archive. Only tests marked
   `external_source` are deselected, explicitly, rather than skipped.
-- `make integration-external` runs those external-source checks after the LFS
+- `make integration-external` runs those external-source checks after that
   fetch: IslamQA typed/lexical routing reports and post-hoc fact quotations.
   The answers fixture checks the existing `signature_routing.ANSWERS_SHA256`
   pin, including on cache hits. A pointer, absent archive or wrong hash fails.

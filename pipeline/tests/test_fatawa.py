@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from usul_corpus.fatawa import answer_record, fold, html_text, snapshot_witnesses
 from usul_corpus.fetch import witness_url
 
@@ -65,3 +67,12 @@ def test_jsonl_gz_is_byte_deterministic_and_round_trips(tmp_path):
     write_jsonl_gz(b, recs)
     assert a.read_bytes() == b.read_bytes()
     assert [json.loads(l) for l in gzip.open(a, "rt", encoding="utf-8")] == recs
+
+
+def test_the_answers_are_ignored_and_never_tracked():
+    import subprocess
+
+    root = Path(__file__).parents[2]
+    assert "data/islamqa/" in (root / ".gitignore").read_text().splitlines()
+    tracked = subprocess.run(["git", "ls-files", "data/islamqa"], cwd=root, capture_output=True, text=True, check=True)
+    assert tracked.stdout == ""

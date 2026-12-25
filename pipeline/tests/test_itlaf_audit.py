@@ -16,7 +16,7 @@ ITLAF = [c for c in CASES if c["encoder"] == "itlaf"]
 
 
 @pytest.fixture(scope="module")
-def sources():
+def sources(islamqa_answers):
     return audit.load_sources(ROOT, {c["far"].rsplit(".", 1)[0] for c in ITLAF})
 
 

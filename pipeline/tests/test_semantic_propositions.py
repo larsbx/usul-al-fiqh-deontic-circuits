@@ -79,13 +79,11 @@ def test_duplicate_ids_and_forged_review_status_rejected(sample):
         p.validate_record(row, sources)
 
 
-def test_real_development_batch_pins_all_spans_to_committed_workset(monkeypatch):
+@pytest.mark.external_source
+def test_real_development_batch_pins_all_spans_to_the_archive(islamqa_answers, monkeypatch):
     root = Path(__file__).resolve().parents[2]
     data = json.loads((root / p.ANNOTATIONS).read_text())
-    workset = json.loads((root / "corpus/fatawa/semantic-tags-development.json").read_text())
-    # This offline check pins spans to committed text. The full CLI also verifies
-    # the original archive and independently derives the title/body boundary.
-    sources = {r["source_id"]: {"text": r["text"], "body_start": 0} for r in workset["records"]}
+    sources = tags.question_sources(root)
     assert len(data["records"]) == len(sources) == 53
     assert {r["source_id"] for r in data["records"]} == set(sources)
     # Candidate development mappings must never call an executable mirror.
@@ -96,16 +94,14 @@ def test_real_development_batch_pins_all_spans_to_committed_workset(monkeypatch)
         assert all(m["status"] == "hold" and m["output"] is None for m in result["mappings"])
 
 
+@pytest.mark.external_source
 @pytest.mark.parametrize("probe_value", [False, True])
-def test_tawaf_doubt_mapping_contains_uncertainty_without_asserting_it(monkeypatch, probe_value):
+def test_tawaf_doubt_mapping_contains_uncertainty_without_asserting_it(islamqa_answers, monkeypatch, probe_value):
     root = Path(__file__).resolve().parents[2]
     data = json.loads((root / p.ANNOTATIONS).read_text())
-    workset = json.loads((root / "corpus/fatawa/semantic-tags-development.json").read_text())
     row = next(r for r in data["records"] if r["source_id"] == "islamqa.128887")
-    text = next(r["text"] for r in workset["records"] if r["source_id"] == row["source_id"])
-    # The offline workset lacks the independently derived title/body boundary.
-    # This narrower, known body-only interval contains every annotation here.
-    sources = {row["source_id"]: {"text": text, "body_start": 177}}
+    source = tags.question_sources(root)[row["source_id"]]
+    text, sources = source["text"], {row["source_id"]: source}
     props = {q["id"]: q for q in row["propositions"]}
     act = props["islamqa.128887.p1"]
     mapping, = row["bank_mappings"]
@@ -160,3 +156,18 @@ def test_development_artifacts_replay_from_pinned_archive(islamqa_answers, monke
     assert report == json.loads((root / p.REPORT).read_text())
     assert report["annotated_questions"] == report["available_questions"] == 53
     assert report["new_kernel_executions"] == 0
+
+
+@pytest.mark.parametrize("name", ["semantic-tags-development", "semantic-propositions-development"])
+def test_committed_annotations_carry_no_source_text(name):
+    def keys(o):
+        if isinstance(o, dict):
+            yield from o
+            o = list(o.values())
+        if isinstance(o, list):
+            for v in o:
+                yield from keys(v)
+
+    root = Path(__file__).resolve().parents[2]
+    data = json.loads((root / f"corpus/fatawa/{name}.json").read_text())
+    assert not {"text", "quote", "title", "question", "answer", "passage"} & set(keys(data))

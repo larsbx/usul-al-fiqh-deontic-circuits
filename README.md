@@ -61,3 +61,9 @@ This lane is explicitly downstream of canonical/test data. Its invariants are no
 - Roadmap: [`docs/roadmap-albani-hadith-methodology.md`](docs/roadmap-albani-hadith-methodology.md)
 - [Classical criteria and source loci](docs/plain-english/Hadith/ClassicalCriteria.md) for intrinsic grades and Ibn Ḥajar’s sixth narrator rank, with [the tawātur and jabr criteria](docs/plain-english/Hadith/Nukhba.md).
 - Lean: `formal/lean/Hadith/` (narrator grades, isnād and tadlīs, ṭuruq aggregation as a defeasible argument), vectors in `formal/lean/HadithTest/`. The only edge into the uṣūl kernel is `Hadith.Verdict.grade : Verdict → Usul.Grade`.
+
+## License
+
+The project's own work is under the [Apache License 2.0](LICENSE): the code, proofs, schemas, documentation, and the project-written glosses and annotations in `corpus/`.
+
+It does **not** cover third-party material: the IslamQA data, the witness texts and OCR, the Qurʾan text, or any passage quoted from a source. Those keep their owners' terms, listed in [NOTICE](NOTICE). The licence covers use of the project's work. It does not make any reading here a ruling, and records marked `candidate` still await human review.
