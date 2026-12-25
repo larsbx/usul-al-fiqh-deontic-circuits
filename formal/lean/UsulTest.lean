@@ -24,6 +24,7 @@ import UsulTest.Cat
 import UsulTest.FactorCount
 import UsulTest.Obstructions
 import UsulTest.Interval
+import UsulTest.Objectives
 import UsulTest.TaklifBehaviour
 import UsulTest.Institutions
 import UsulTest.Agency

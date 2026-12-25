@@ -205,6 +205,22 @@
       "finite_checks": "UsulTest.IDAOmissionEventBridge exercises positive empty and populated sources, missing or fabricated reports, wrong scopes and cutoffs, late and inverted timestamps, duplicates, source revocation and rotation, truncated and unsealed checkpoints, and exact wire review. Two countermodels separate a passing check from actual capture properties.",
       "source_review": "The source is a synthetic pinned finite value. Its rows are fixed independently of the report list. Byte authentication and operational source authority, sealing, capture and time guarantees are separate.",
       "refinement": "The bridge concerns event existence at the exact native scope. ACT-04 truth assignment correspondence, affect transport, real evidence admission and juristic conclusions require separate justification."
+    },
+    {
+      "id": "objectives-audit",
+      "claim": "A settled audit finding holds under every supplied spec and annotation. Tension breaches al-Sadi's Q1 under any agreeing weights. Added user objectives never reverse a settled finding of the spec they extend.",
+      "theorems": [
+        "Usul.Objectives.audit_eq_iff",
+        "Usul.Objectives.ilgha_never_counts",
+        "Usul.Objectives.tension_refutes_q01",
+        "Usul.Objectives.extend_direction",
+        "Usul.Objectives.extend_never_flips",
+        "Usul.Objectives.extend_conservative"
+      ],
+      "hypotheses": "The caller supplies the ruling, the specs and the annotations. Weights agree with the spec when the favoured side is the heavier. The extension leaves user objectives unordered against the spec's own.",
+      "finite_checks": "UsulTest.Objectives exercises context changes, unsettled ranks and readings, cancelled and unattested interests, contrary rulings over every pair of maqasid, and refused declarations.",
+      "source_review": "The order is al-Kawkab's as read in Usul.Readings.Maqasid, a candidate. Its lift from two interests to several is a modelling choice. Annotations of real acts remain to be made and reviewed.",
+      "refinement": "A finding is not a ruling, and coherence is not evidence that a ruling is correct. The Lean check requires a basis to be written; whether a cited page supports it is a source obligation."
     }
   ]
 }
