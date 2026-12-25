@@ -611,7 +611,7 @@ def cmd_signature(_: argparse.Namespace) -> int:
 
 
 def cmd_fatawa(args: argparse.Namespace) -> int:
-    """Pinned IslamQA snapshot (local under data/islamqa/raw, fetched if absent) → answers, sha256-checked."""
+    """Pinned IslamQA snapshot (local under data/islamqa/raw; the publisher no longer serves it) → answers, sha256-checked."""
     import gzip
 
     raw = ISLAMQA / "raw"
