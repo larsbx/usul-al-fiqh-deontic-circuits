@@ -4,9 +4,10 @@ The Apache License 2.0 in LICENSE covers this project's own work only. It does
 not cover the third-party material below, which stays under its owners' terms.
 Nothing here grants rights to that material.
 
-- data/islamqa/ : (c) IslamQA, all rights reserved. Labels and training files
-  there are derived from its answers. No licence is granted for any file in
-  that directory.
+- IslamQA answers: (c) IslamQA, all rights reserved. They are not distributed
+  here; the pipeline fetches them from the publisher into data/islamqa/, which
+  git ignores. Annotations cite them by ID, text hash and character offsets.
+  Short quotations remain in corpus/fatawa/takhrij/ and corpus/typing/.
 - corpus/texts/ : witness texts from OpenITI, offered under CC BY-NC-SA 4.0
   (https://creativecommons.org/licenses/by-nc-sa/4.0/). Edition rights may also
   apply; see corpus/texts/README.md.

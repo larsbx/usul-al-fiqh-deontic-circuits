@@ -36,8 +36,8 @@ def digest(text: str) -> str:
 def span(source_id: str, text: str, start: int, end: int) -> dict:
     if type(start) is not int or type(end) is not int or not 0 <= start < end <= len(text):
         raise ValueError("Invalid Unicode character offsets")
-    return {"source_id": source_id, "text_sha256": digest(text), "start": start,
-            "end": end, "quote": text[start:end]}
+    # Offsets under a text pin identify the passage; the source text itself is never copied.
+    return {"source_id": source_id, "text_sha256": digest(text), "start": start, "end": end}
 
 
 def validate_span(evidence: dict, source_id: str, text: str) -> None:
@@ -53,7 +53,7 @@ def propose(source_id: str, text: str) -> dict:
             tags.append({"role": role, "status": "candidate", "method": "literal_marker",
                          "evidence": span(source_id, text, m.start(), m.end()),
                          "scope": None, "meaning": None})
-    return {"source_id": source_id, "text_sha256": digest(text), "text": text,
+    return {"source_id": source_id, "text_sha256": digest(text),
             "status": "candidate", "tags": sorted(tags, key=lambda t: (t["evidence"]["start"], t["role"])),
             "semantic_roles": {role: {"status": "unknown", "value": None} for role in ROLES},
             "encoder_facts": [], "kernel_output": None}

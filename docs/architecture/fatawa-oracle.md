@@ -11,11 +11,11 @@ https://files.zadapps.info/m.islamqa.info/dumps/manifest.json
 The pinned snapshot (`dumps/2026-10-04-220000`, all 17 languages, sha256 per file) is in [`corpus/fatawa/sources.json`](../../corpus/fatawa/sources.json).
 
 ```text
-corpus/fatawa/sources.json ──make fatawa──▶ data/islamqa/raw/islamqa-<lang>.ndjson.gz      (committed; fetched only if absent; sha256-checked)
-                                          └▶ data/islamqa/answers/islamqa-<lang>.jsonl.gz  (committed; byte-deterministic)
+corpus/fatawa/sources.json ──make fatawa──▶ data/islamqa/raw/islamqa-<lang>.ndjson.gz      (local; fetched only if absent; sha256-checked)
+                                          └▶ data/islamqa/answers/islamqa-<lang>.jsonl.gz  (local; byte-deterministic)
 ```
 
-Both directories are in Git LFS (`.gitattributes`). After cloning, `git lfs pull --include "data/islamqa/**"` fetches them; CI checkouts skip them. Read the answers with:
+`data/islamqa` is git-ignored and never committed. `make fatawa` fetches the pinned dumps from the publisher and rebuilds the same bytes; for one language, run `cd pipeline && python3 -m usul_corpus fatawa --lang ar`. Read the answers with:
 
 ```python
 import gzip, json
@@ -52,14 +52,14 @@ Each line is an event `{serial, op, type, data}` with `op ∈ {created, updated,
 - `source` attributes the answer: mostly the site itself (28.6k ar), al-Munajjid by name (1.5k), and quoted muftīs (Ibn ʿUthaymīn, Ibn Bāz, the Lajna Dāʾima, …). Attribute rulings per answer.
 - `topics` is the site's own taxonomy (ancestor path, top level e.g. الفقه وأصوله: 20,979 ar). 681 ar answers have none.
 - `see_also` (the site's `fatawas`) links related answers: a ready-made citation graph.
-- The text is © IslamQA (all rights reserved) and is committed only because this repository is private: do not make the repository or `data/islamqa` public. Nothing here is a fatwā issued by this project. Per the harness rule, these answers are **labels to test the kernel against**, not a hidden deontic authority.
+- The text is © IslamQA (all rights reserved) and is not redistributed here: do not commit `data/islamqa`. Annotations cite it by ID, text hash and character offsets. Nothing here is a fatwā issued by this project. Per the harness rule, these answers are **labels to test the kernel against**, not a hidden deontic authority.
 - Deltas are not applied by `make fatawa` (the snapshot is pinned for reproducibility); `fold` already handles them.
 
 Training labels: [fatawa-labels.md](fatawa-labels.md).
 
 ## Baseline oracle (`make oracle`)
 
-[`oracle.py`](../../pipeline/usul_corpus/oracle.py) predicts a candidate ḥukm from the **question alone** (title + question text). The answer states the verdict, so it is never read. Training uses the `train` split, with each label weighted by `confidence`: basis × bank class × English agreement × act/question match. Rejected and conflicting labels weigh 0. The weighted set is exported for future models as `data/islamqa/train/islamqa-ar.jsonl.gz` (all splits, LFS).
+[`oracle.py`](../../pipeline/usul_corpus/oracle.py) predicts a candidate ḥukm from the **question alone** (title + question text). The answer states the verdict, so it is never read. Training uses the `train` split, with each label weighted by `confidence`: basis × bank class × English agreement × act/question match. Rejected and conflicting labels weigh 0. The weighted set is exported for future models as `data/islamqa/train/islamqa-ar.jsonl.gz` (all splits, local).
 
 Test split (1,460 answers; dev gives the same picture), accuracy / macro-F1:
 
