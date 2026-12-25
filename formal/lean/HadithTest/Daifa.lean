@@ -11,20 +11,20 @@ open Hadith
 #guard judgeRI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .daif }, { rawi := .thiqa }, { rawi := .sahabi }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .daif }, { rawi := .thiqa }, { rawi := .sahabi }]), (⟨Isnad.verdict .ibnHajar [{ rawi := .thiqa, muttasil := false }], 1⟩, Isnad.floor .ibnHajar [{ rawi := .thiqa, muttasil := false }])] 4 [(1, 0)] [⟨2, .hukm, .mawdu⟩, ⟨3, .matn, .mawdu⟩] = .mawdu  -- with the cited rulings (D2)
 #guard judgeI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .daif }, { rawi := .thiqa }, { rawi := .sahabi }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .daif }, { rawi := .thiqa }, { rawi := .sahabi }]), (⟨Isnad.verdict .ibnHajar [{ rawi := .thiqa, muttasil := false }], 1⟩, Isnad.floor .ibnHajar [{ rawi := .thiqa, muttasil := false }])] 1 [] = .daif  -- without the objections
 #guard judge [⟨Isnad.verdict .ibnHajar [{ rawi := .daif }, { rawi := .thiqa }, { rawi := .sahabi }], 0⟩, ⟨Isnad.verdict .ibnHajar [{ rawi := .thiqa, muttasil := false }], 1⟩] 1 [] = .hasan  -- without the objections, lax muʿtabar (D3 alternative)
--- al-Ḍaʿīfa 3: ليس بحديث. (derivable)
-#guard judgeI .strict [] 1 [] = .mawdu
--- al-Ḍaʿīfa 4: لا أصل له. (derivable)
-#guard judgeI .strict [] 1 [] = .mawdu
+-- al-Ḍaʿīfa 3: ليس بحديث. (no_route)
+#guard verdict? .strict [] 1 [] = none  -- no route on file: the verdict is al-Albānī's
+-- al-Ḍaʿīfa 4: لا أصل له. (no_route)
+#guard verdict? .strict [] 1 [] = none  -- no route on file: the verdict is al-Albānī's
 -- al-Ḍaʿīfa 5: موضوع بهذا اللفظ. (derivable)
 #guard judgeI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .kadhdhab }, { rawi := .majhul }, { rawi := .majhul }, { rawi := .majhul }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .sahabi }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .kadhdhab }, { rawi := .majhul }, { rawi := .majhul }, { rawi := .majhul }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .sahabi }])] 1 [] = .mawdu
--- al-Ḍaʿīfa 6: لا أعلم له أصلا. (derivable)
-#guard judgeI .strict [] 1 [] = .mawdu
--- al-Ḍaʿīfa 7: لا أصل له. (derivable)
-#guard judgeI .strict [] 1 [] = .mawdu
+-- al-Ḍaʿīfa 6: لا أعلم له أصلا. (no_route)
+#guard verdict? .strict [] 1 [] = none  -- no route on file: the verdict is al-Albānī's
+-- al-Ḍaʿīfa 7: لا أصل له. (no_route)
+#guard verdict? .strict [] 1 [] = none  -- no route on file: the verdict is al-Albānī's
 -- al-Ḍaʿīfa 8: لا أصل له مرفوعا. (missing_rule)
 #guard judgeI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .daif }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .majhul }, { rawi := .sahabi }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .daif }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .majhul }, { rawi := .sahabi }])] 1 [] = .daif
--- al-Ḍaʿīfa 9: لا أصل له. (derivable)
-#guard judgeI .strict [] 1 [] = .mawdu
+-- al-Ḍaʿīfa 9: لا أصل له. (no_route)
+#guard verdict? .strict [] 1 [] = none  -- no route on file: the verdict is al-Albānī's
 -- al-Ḍaʿīfa 10: موضوع. (derivable)
 #guard judgeI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .kadhdhab }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .kadhdhab }])] 1 [] = .mawdu
 -- al-Ḍaʿīfa 11: ضعيف. (derivable)
@@ -37,8 +37,8 @@ open Hadith
 -- al-Ḍaʿīfa 14: ضعيف جدا. (derivable)
 #guard judgeI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .matruk }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .sahabi }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .matruk }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .sahabi }])] 1 [] = .daifJiddan
 #guard JarhTadil.judge [{ side := .jarh, strength := .mufassar }, { side := .jarh, strength := .mufassar }, { side := .jarh, strength := .mufassar }, { side := .tadil, strength := .mujmal, mutamad := false }] none = .majruh
--- al-Ḍaʿīfa 15: لا أصل له في المرفوع. (derivable)
-#guard judgeI .strict [] 1 [] = .mawdu
+-- al-Ḍaʿīfa 15: لا أصل له في المرفوع. (no_route)
+#guard verdict? .strict [] 1 [] = none  -- no route on file: the verdict is al-Albānī's
 -- al-Ḍaʿīfa 16: موضوع. (derivable)
 #guard judgeI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .kadhdhab }, { rawi := .thiqa }, { rawi := .sahabi }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .kadhdhab }, { rawi := .thiqa }, { rawi := .sahabi }])] 1 [] = .mawdu
 -- al-Ḍaʿīfa 17: موضوع. (derivable)
@@ -51,10 +51,10 @@ open Hadith
 -- al-Ḍaʿīfa 20: موضوع. (qarina)
 #guard judgeI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .kadhdhab }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .sahabi }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .kadhdhab }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .sahabi }]), (⟨Isnad.verdict .ibnHajar [{ rawi := .muttaham }, { rawi := .sahabi }], 1⟩, Isnad.floor .ibnHajar [{ rawi := .muttaham }, { rawi := .sahabi }])] 3 [] = .daifJiddan
 #guard judgeRI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .kadhdhab }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .sahabi }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .kadhdhab }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .sahabi }]), (⟨Isnad.verdict .ibnHajar [{ rawi := .muttaham }, { rawi := .sahabi }], 1⟩, Isnad.floor .ibnHajar [{ rawi := .muttaham }, { rawi := .sahabi }])] 3 [] [⟨1, .hukm, .mawdu⟩, ⟨2, .matn, .mawdu⟩] = .mawdu  -- with the cited rulings (D2)
--- al-Ḍaʿīfa 21: لا أصل له. (derivable)
-#guard judgeI .strict [] 1 [] = .mawdu
--- al-Ḍaʿīfa 22: لا أصل له. (derivable)
-#guard judgeI .strict [] 1 [] = .mawdu
+-- al-Ḍaʿīfa 21: لا أصل له. (no_route)
+#guard verdict? .strict [] 1 [] = none  -- no route on file: the verdict is al-Albānī's
+-- al-Ḍaʿīfa 22: لا أصل له. (no_route)
+#guard verdict? .strict [] 1 [] = none  -- no route on file: the verdict is al-Albānī's
 -- al-Ḍaʿīfa 23: ضعيف. (derivable)
 #guard judgeI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .thiqa }, { rawi := .daif }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .sahabi }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .thiqa }, { rawi := .daif }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .sahabi }])] 1 [] = .daif
 #guard JarhTadil.judge [{ side := .jarh, strength := .mufassar }, { side := .tadil, strength := .mujmal, mutamad := false }, { side := .tadil, strength := .mujmal, mutamad := false }] none = .majruh
@@ -76,22 +76,22 @@ open Hadith
 -- al-Ḍaʿīfa 29: باطل. (qarina)
 #guard judgeI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .matruk }, { rawi := .thiqa }, { rawi := .sahabi }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .matruk }, { rawi := .thiqa }, { rawi := .sahabi }]), (⟨Isnad.verdict .ibnHajar [{ rawi := .kadhdhab }], 1⟩, Isnad.floor .ibnHajar [{ rawi := .kadhdhab }])] 2 [] = .daifJiddan
 #guard judgeRI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .matruk }, { rawi := .thiqa }, { rawi := .sahabi }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .matruk }, { rawi := .thiqa }, { rawi := .sahabi }]), (⟨Isnad.verdict .ibnHajar [{ rawi := .kadhdhab }], 1⟩, Isnad.floor .ibnHajar [{ rawi := .kadhdhab }])] 2 [] [⟨1, .hukm, .mawdu⟩] = .mawdu  -- with the cited rulings (D2)
--- al-Ḍaʿīfa 30: لا أصل له. (derivable)
-#guard judgeI .strict [] 1 [] = .mawdu
--- al-Ḍaʿīfa 31: لا أصل له. (derivable)
-#guard judgeI .strict [] 1 [] = .mawdu
+-- al-Ḍaʿīfa 30: لا أصل له. (no_route)
+#guard verdict? .strict [] 1 [] = none  -- no route on file: the verdict is al-Albānī's
+-- al-Ḍaʿīfa 31: لا أصل له. (no_route)
+#guard verdict? .strict [] 1 [] = none  -- no route on file: the verdict is al-Albānī's
 -- al-Ḍaʿīfa 32: موضوع. (qarina)
 #guard judgeI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .majhul }, { rawi := .majhul }, { rawi := .majhul }, { rawi := .thiqa }, { rawi := .daif }, { rawi := .thiqa, tadlis := some .t3, sigha := .anana }, { rawi := .thiqa }, { rawi := .sahabi }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .majhul }, { rawi := .majhul }, { rawi := .majhul }, { rawi := .thiqa }, { rawi := .daif }, { rawi := .thiqa, tadlis := some .t3, sigha := .anana }, { rawi := .thiqa }, { rawi := .sahabi }])] 2 [] = .daif
 #guard judgeRI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .majhul }, { rawi := .majhul }, { rawi := .majhul }, { rawi := .thiqa }, { rawi := .daif }, { rawi := .thiqa, tadlis := some .t3, sigha := .anana }, { rawi := .thiqa }, { rawi := .sahabi }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .majhul }, { rawi := .majhul }, { rawi := .majhul }, { rawi := .thiqa }, { rawi := .daif }, { rawi := .thiqa, tadlis := some .t3, sigha := .anana }, { rawi := .thiqa }, { rawi := .sahabi }])] 2 [] [⟨1, .matn, .mawdu⟩] = .mawdu  -- with the cited rulings (D2)
--- al-Ḍaʿīfa 33: لا أصل له. (derivable)
-#guard judgeI .strict [] 1 [] = .mawdu
+-- al-Ḍaʿīfa 33: لا أصل له. (no_route)
+#guard verdict? .strict [] 1 [] = none  -- no route on file: the verdict is al-Albānī's
 -- al-Ḍaʿīfa 34: منكر لا أصل له. (qarina)
 #guard judgeI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .saduqYahim }, { rawi := .thiqa }, { rawi := .saduqYahim }, { rawi := .majhul, muttasil := false }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .saduqYahim }, { rawi := .thiqa }, { rawi := .saduqYahim }, { rawi := .majhul, muttasil := false }])] 2 [] = .daif
 #guard judgeRI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .saduqYahim }, { rawi := .thiqa }, { rawi := .saduqYahim }, { rawi := .majhul, muttasil := false }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .saduqYahim }, { rawi := .thiqa }, { rawi := .saduqYahim }, { rawi := .majhul, muttasil := false }])] 2 [] [⟨1, .hukm, .mawdu⟩] = .mawdu  -- with the cited rulings (D2)
--- al-Ḍaʿīfa 35: لا أصل له بهذا اللفظ. (derivable)
-#guard judgeI .strict [] 1 [] = .mawdu
--- al-Ḍaʿīfa 36: موضوع. (derivable)
-#guard judgeI .strict [] 1 [] = .mawdu
+-- al-Ḍaʿīfa 35: لا أصل له بهذا اللفظ. (no_route)
+#guard verdict? .strict [] 1 [] = none  -- no route on file: the verdict is al-Albānī's
+-- al-Ḍaʿīfa 36: موضوع. (no_route)
+#guard verdict? .strict [] 1 [] = none  -- no route on file: the verdict is al-Albānī's
 -- al-Ḍaʿīfa 37: ضعيف جدا. (derivable)
 #guard judgeI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .matruk }, { rawi := .sahabi }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .matruk }, { rawi := .sahabi }])] 1 [] = .daifJiddan
 #guard JarhTadil.judge [{ side := .jarh, strength := .mujmal }, { side := .tadil, strength := .mujmal }] (some .jarh) = .majruh
@@ -110,8 +110,8 @@ open Hadith
 #guard judgeI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .majhul }, { rawi := .sahabi }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .majhul }, { rawi := .sahabi }]), (⟨Isnad.verdict .ibnHajar [{ rawi := .thiqa, tadlis := some .t4 }, { rawi := .majhul }, { rawi := .sahabi }], 1⟩, Isnad.floor .ibnHajar [{ rawi := .thiqa, tadlis := some .t4 }, { rawi := .majhul }, { rawi := .sahabi }])] 2 [(1, 0)] = .daif
 #guard judgeI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .majhul }, { rawi := .sahabi }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .majhul }, { rawi := .sahabi }]), (⟨Isnad.verdict .ibnHajar [{ rawi := .thiqa, tadlis := some .t4 }, { rawi := .majhul }, { rawi := .sahabi }], 1⟩, Isnad.floor .ibnHajar [{ rawi := .thiqa, tadlis := some .t4 }, { rawi := .majhul }, { rawi := .sahabi }])] 1 [] = .hasan  -- without the objections
 #guard judge [⟨Isnad.verdict .ibnHajar [{ rawi := .majhul }, { rawi := .sahabi }], 0⟩, ⟨Isnad.verdict .ibnHajar [{ rawi := .thiqa, tadlis := some .t4 }, { rawi := .majhul }, { rawi := .sahabi }], 1⟩] 1 [] = .hasan  -- without the objections, lax muʿtabar (D3 alternative)
--- al-Ḍaʿīfa 44: موضوع. (derivable)
-#guard judgeI .strict [] 1 [] = .mawdu
+-- al-Ḍaʿīfa 44: موضوع. (no_route)
+#guard verdict? .strict [] 1 [] = none  -- no route on file: the verdict is al-Albānī's
 -- al-Ḍaʿīfa 45: موضوع. (qarina)
 #guard judgeI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .muttaham }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .sahabi }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .muttaham }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .sahabi }])] 3 [] = .daifJiddan
 #guard judgeRI .strict [(⟨Isnad.verdict .ibnHajar [{ rawi := .muttaham }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .sahabi }], 0⟩, Isnad.floor .ibnHajar [{ rawi := .muttaham }, { rawi := .thiqa }, { rawi := .thiqa }, { rawi := .sahabi }])] 3 [] [⟨1, .hukm, .mawdu⟩, ⟨2, .matn, .mawdu⟩] = .mawdu  -- with the cited rulings (D2)

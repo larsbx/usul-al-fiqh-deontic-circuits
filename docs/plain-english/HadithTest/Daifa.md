@@ -2,7 +2,7 @@
 
 Source: [`formal/lean/HadithTest/Daifa.lean`](../../../formal/lean/HadithTest/Daifa.lean)
 
-The first 45 entries of al-Albānī's *Silsilat al-Aḥādīth al-Ḍaʿīfa* are encoded as data and replayed through the kernel. Each check confirms the kernel reproduces al-Albānī's verdict, either by its rules alone or with the critic's cited ruling. The file is generated from `corpus/hadith/daifa_tranche*.json`.
+The first 45 entries of al-Albānī's *Silsilat al-Aḥādīth al-Ḍaʿīfa* are encoded as data and replayed through the kernel. Where an entry has a route, each check confirms what the kernel gives by its rules alone, or with the critic's cited ruling. Where it has none, the check confirms the kernel gives no verdict. The file is generated from `corpus/hadith/daifa_tranche*.json`.
 
 ## 1. How an entry is checked
 
@@ -17,13 +17,14 @@ Each entry is tagged with how the verdict is reached. The file holds 67 guards o
 
 | Kind | Count | Plain English |
 | --- | --- | --- |
-| derivable | 33 | The rules alone reproduce al-Albānī's verdict. |
+| derivable | 19 | The rules alone reproduce al-Albānī's verdict. |
 | qarina | 11 | The rules alone give a higher verdict; a cited ruling lowers it to al-Albānī's (11 `judgeRI` guards). |
+| no_route | 14 | No route is on file, so the rules give nothing. The verdict is al-Albānī's ruling. |
 | missing_rule | 1 | The kernel cannot yet express the reason; the guard records what it does give. |
 
 ## 3. Representative checks
 
-- **No source at all** (14 entries, e.g. 3, 4, 6, 7: "lā aṣl lahu", it has no basis): an empty route list gives mawḍūʿ.
+- **No source at all** (14 entries, e.g. 3, 4, 6, 7: "lā aṣl lahu", it has no basis): `verdict?` returns none. That the report has no basis is al-Albānī's ruling after a search, and the kernel does not claim to derive it.
 - **A liar in the chain** (e.g. 10, 16, 27): one kadhdhāb makes the entry mawḍūʿ by rule.
 - **Matrūk narrator** (14, 37): ḍaʿīf jiddan by rule. Entry 14 adds a jarḥ check: three explained criticisms against one praise from a critic not relied on ⇒ majrūḥ.
 - **Tadlīs** (13): a tier-4 narrator saying "from" makes an otherwise reliable chain ḍaʿīf.
@@ -37,4 +38,4 @@ These checks test the kernel against a real critic's published verdicts. They al
 
 ## In one line
 
-Forty-five real *al-Ḍaʿīfa* entries replay through the kernel: 33 follow from the rules alone, 11 need the critic's cited ruling, and one marks a rule the kernel still lacks.
+Forty-five real *al-Ḍaʿīfa* entries replay through the kernel: 19 follow from the rules alone, 11 need the critic's cited ruling, 14 have no route and rest on al-Albānī's ruling, and one marks a rule the kernel still lacks.

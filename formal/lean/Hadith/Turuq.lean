@@ -19,6 +19,11 @@ argument (index 0 of a finite AF) that objections attack:
 The lift stands iff argument 0 is in the grounded extension (`Usul.Grounded`, proved against
 `Usul.Dung`). The guards of the rule itself (`Liftable`) are proved to be the conservative
 part: shadīd ṭuruq are inert, one madār never lifts, and a lift moves exactly one rung.
+
+A verdict grades the routes on file. It does not say the words are false. The *Nuzha* gives even
+the ruling of fabrication from a liar in the chain «بطريق الظن الغالب لا بالقطع»: a habitual liar
+may tell the truth (`openiti-nuzha-shamela1565`, v01:p089). A file with no routes gets no verdict
+here (`verdict?`); calling such a report baseless is a critic's ruling.
 -/
 
 namespace Hadith
@@ -30,7 +35,8 @@ structure Tariq where
   madar   : Nat
   deriving DecidableEq, Repr
 
-/-- Best ṭarīq (the unit is mawḍūʿ: no ṭarīq, no ḥadīth). -/
+/-- Best ṭarīq. Its value on an empty list is only the unit of `join`, not a verdict: see
+`verdict?`. -/
 def best (ts : List Tariq) : Verdict := ts.foldr (fun t v => t.verdict.join v) .mawdu
 
 /-- Independent supporting madār: ṭuruq at least ḍaʿīf, counted once per madār. -/
@@ -316,6 +322,24 @@ theorem bank_scale_blind_in_itibar (m : Martaba) (h5 : 5 ≤ m.rank) (h9 : m.ran
 
 /-- The project default (decision D3, 2026-10-09). -/
 def Itibar.default : Itibar := .strict
+
+/-- The verdict a file supports, or none where no route is on file. Not having found a route is not
+finding that there is none: «لا أصل له» is a critic's ruling after a search. -/
+def verdict? (pol : Itibar) (rs : List (Tariq × Nat)) (n : Nat) (att : List (Nat × Nat)) : Option Verdict :=
+  if rs.isEmpty then none else some (judgeI pol rs n att)
+
+/-- The kernel is silent exactly where it has no route to judge. -/
+theorem verdict?_eq_none (pol : Itibar) (rs : List (Tariq × Nat)) (n : Nat) (att : List (Nat × Nat)) :
+    verdict? pol rs n att = none ↔ rs = [] := by
+  cases rs <;> simp [verdict?]
+
+/-- With a route on file, it is `judgeI`. -/
+theorem verdict?_cons (pol : Itibar) (r : Tariq × Nat) (rs : List (Tariq × Nat)) (n : Nat)
+    (att : List (Nat × Nat)) : verdict? pol (r :: rs) n att = some (judgeI pol (r :: rs) n att) := rfl
+
+/-- A route by a fabricator changes nothing but that route: beside a sound one it is inert. -/
+theorem fabricated_route_inert (m : Nat) (ts : List Tariq) : best (⟨.mawdu, m⟩ :: ts) = best ts := by
+  rw [best_cons]; cases best ts <;> rfl
 
 /-- Rulings over the strict muʿtabar reading: the kernel as recorded in the H4 tranches. -/
 def judgeRI (pol : Itibar) (rs : List (Tariq × Nat)) (n : Nat) (att : List (Nat × Nat))

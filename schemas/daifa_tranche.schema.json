@@ -25,7 +25,7 @@
           "term_ar": {"type": "string"},
           "albani": {"$ref": "#/$defs/verdict"},
           "albani_bound": {"const": "upper", "description": "the term only bounds the verdict from above (e.g. «لا يصح»: below ḥasan)"},
-          "kernel": {"$ref": "#/$defs/verdict"},
+          "kernel": {"oneOf": [{"$ref": "#/$defs/verdict"}, {"type": "null"}], "description": "null where the entry has no route: the kernel gives no verdict"},
           "kernel_undefeated": {"$ref": "#/$defs/verdict"},
           "kernel_with_rulings": {"$ref": "#/$defs/verdict"},
           "kernel_lax_undefeated": {"$ref": "#/$defs/verdict", "description": "as kernel_undefeated, under the lax muʿtabar reading (D3 alternative)"},
@@ -33,7 +33,7 @@
             "type": "object", "required": ["arg", "kind", "ceiling", "by", "said_ar"], "additionalProperties": false,
             "properties": {"arg": {"type": "integer", "minimum": 1}, "kind": {"enum": ["hukm", "matn"]},
                            "ceiling": {"$ref": "#/$defs/verdict"}, "by": {"type": "string"}, "said_ar": {"type": "string"}}}},
-          "class": {"enum": ["derivable", "missing_fact", "missing_rule", "genuine_ikhtilaf", "encoding_error", "qarina"]},
+          "class": {"enum": ["derivable", "missing_fact", "missing_rule", "genuine_ikhtilaf", "encoding_error", "qarina", "no_route"]},
           "turuq": {"type": "array", "items": {
             "type": "object", "required": ["madar", "links"], "additionalProperties": false,
             "properties": {

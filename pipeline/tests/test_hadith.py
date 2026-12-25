@@ -98,9 +98,15 @@ def test_daifa_lean_is_generated():
 def test_coverage_report():
     """The H4 metric, pinned so a change to the kernel or the data shows up in review."""
     assert hadith.coverage(CASES) == {
-        "cases": 45, "coverage": 0.733, "with_isnad": 31, "coverage_with_isnad": 0.613,
-        "qarina_share": 0.244, "coverage_with_rulings": 0.978,
-        "classes": {"derivable": 33, "missing_rule": 1, "qarina": 11}}
+        "cases": 45, "coverage": 0.422, "with_isnad": 31, "coverage_with_isnad": 0.613,
+        "qarina_share": 0.244, "coverage_with_rulings": 0.667,
+        "classes": {"derivable": 19, "missing_rule": 1, "qarina": 11, "no_route": 14}}
+
+
+@pytest.mark.parametrize("c", CASES, ids=lambda c: f"daifa-{c['n']}")
+def test_no_route_is_no_verdict(c):
+    """An entry with no route is al-Albānī's ruling, never something the kernel derived."""
+    assert (not c["turuq"]) == (c["class"] == "no_route") == (c["kernel"] is None)
 
 
 @pytest.mark.parametrize("c", CASES, ids=lambda c: f"daifa-{c['n']}")

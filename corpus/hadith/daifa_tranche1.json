@@ -132,10 +132,10 @@
       "excerpt_ar": "\" همة الرجال تزيل الجبال \". ليس بحديث.",
       "term_ar": "ليس بحديث.",
       "albani": "mawdu",
-      "kernel": "mawdu",
-      "class": "derivable",
+      "kernel": null,
+      "class": "no_route",
       "turuq": [],
-      "note": "no isnād: the kernel's empty file is the bottom verdict"
+      "note": "no isnād: the kernel gives no verdict, and this one is al-Albānī's own"
     },
     {
       "n": 4,
@@ -143,8 +143,8 @@
       "excerpt_ar": "(الحديث فى المسجد يأكل الحسنات كما تأكل البهائم الحشيش) . لا أصل له.",
       "term_ar": "لا أصل له.",
       "albani": "mawdu",
-      "kernel": "mawdu",
-      "class": "derivable",
+      "kernel": null,
+      "class": "no_route",
       "turuq": [],
       "note": "no isnād"
     },
@@ -202,8 +202,8 @@
       "excerpt_ar": "\" تنكبوا الغبار فإنه منه تكون النسمة \". لا أعلم له أصلا.",
       "term_ar": "لا أعلم له أصلا.",
       "albani": "mawdu",
-      "kernel": "mawdu",
-      "class": "derivable",
+      "kernel": null,
+      "class": "no_route",
       "turuq": [],
       "note": "the only route (Ibn Saʿd) is mawqūf on ʿAmr b. al-ʿĀṣ, so there is no route for the marfūʿ claim"
     },
@@ -213,8 +213,8 @@
       "excerpt_ar": "\" اثنتان لا تقربهما: الشرك بالله والإضرار بالناس \". لا أصل له.",
       "term_ar": "لا أصل له.",
       "albani": "mawdu",
-      "kernel": "mawdu",
-      "class": "derivable",
+      "kernel": null,
+      "class": "no_route",
       "turuq": [],
       "note": "no isnād"
     },
@@ -263,8 +263,8 @@
       "excerpt_ar": "\" أنا جد كل تقي \". لا أصل له.",
       "term_ar": "لا أصل له.",
       "albani": "mawdu",
-      "kernel": "mawdu",
-      "class": "derivable",
+      "kernel": null,
+      "class": "no_route",
       "turuq": [],
       "note": "no isnād"
     },
@@ -509,8 +509,8 @@
       "excerpt_ar": "\" الشام كنانتي فمن أرادها بسوء رميته بسهم منها \". لا أصل له في المرفوع.",
       "term_ar": "لا أصل له في المرفوع.",
       "albani": "mawdu",
-      "kernel": "mawdu",
-      "class": "derivable",
+      "kernel": null,
+      "class": "no_route",
       "turuq": [],
       "note": "the only route is an Isrāʾīlī report (ʿAwn b. ʿAbd Allāh), not marfūʿ"
     },

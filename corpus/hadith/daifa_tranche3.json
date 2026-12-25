@@ -188,8 +188,8 @@
       "excerpt_ar": "\" الخير في وفي أمتي إلى يوم القيامة \". لا أصل له.",
       "term_ar": "لا أصل له.",
       "albani": "mawdu",
-      "kernel": "mawdu",
-      "class": "derivable",
+      "kernel": null,
+      "class": "no_route",
       "turuq": [],
       "note": "no isnād («لا أعرفه», Ibn Ḥajar)"
     },
@@ -199,8 +199,8 @@
       "excerpt_ar": "\" الدنيا خطوة رجل مؤمن \". لا أصل له.",
       "term_ar": "لا أصل له.",
       "albani": "mawdu",
-      "kernel": "mawdu",
-      "class": "derivable",
+      "kernel": null,
+      "class": "no_route",
       "turuq": [],
       "note": "no isnād (Ibn Taymiyya)"
     },
@@ -275,8 +275,8 @@
       "excerpt_ar": "\" الدنيا ضرة الآخرة \". لا أصل له.",
       "term_ar": "لا أصل له.",
       "albani": "mawdu",
-      "kernel": "mawdu",
-      "class": "derivable",
+      "kernel": null,
+      "class": "no_route",
       "turuq": [],
       "note": "no marfūʿ isnād; reported from ʿĪsā"
     },
@@ -334,8 +334,8 @@
       "excerpt_ar": "\" من أذن فليقم \". لا أصل له بهذا اللفظ.",
       "term_ar": "لا أصل له بهذا اللفظ.",
       "albani": "mawdu",
-      "kernel": "mawdu",
-      "class": "derivable",
+      "kernel": null,
+      "class": "no_route",
       "turuq": [],
       "note": "no route for this lafẓ; the weak route (al-Ifrīqī) carries «من أذن فهو يقيم», a different claim"
     }

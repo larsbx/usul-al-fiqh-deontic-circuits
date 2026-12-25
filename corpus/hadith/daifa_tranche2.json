@@ -210,8 +210,8 @@
       "excerpt_ar": "\" حسبي من سؤالي علمه بحالي \". لا أصل له.",
       "term_ar": "لا أصل له.",
       "albani": "mawdu",
-      "kernel": "mawdu",
-      "class": "derivable",
+      "kernel": null,
+      "class": "no_route",
       "turuq": [],
       "note": "Isrāʾīlī (Kaʿb al-Aḥbār), no marfūʿ route"
     },
@@ -221,8 +221,8 @@
       "excerpt_ar": "\" توسلوا بجاهي فإن جاهي عند الله عظيم \". لا أصل له.",
       "term_ar": "لا أصل له.",
       "albani": "mawdu",
-      "kernel": "mawdu",
-      "class": "derivable",
+      "kernel": null,
+      "class": "no_route",
       "turuq": [],
       "note": "no isnād (Ibn Taymiyya, al-Qāʿida al-Jalīla)"
     },

@@ -11,7 +11,8 @@ for a qualified follower has separate inputs. [Jabr criterion](Nukhba.md#4-repai
 
 - **`Tariq`** records an evaluated route and a supplied madār for the point of
   weakness or common narrator. The profile counts different madār labels.
-- **`best`**: the strongest single route. With no routes, mawḍūʿ.
+- **`best`**: the strongest single route. Its value on an empty list is a
+  starting point for the calculation, not a verdict (see `verdict?` in §8).
 - **`supports`**: the distinct madārs among routes that are at least ḍaʿīf.
 - **`Liftable`**: the best route is ḍaʿīf or ḥasan, and there are at least two independent supports.
 - **`bump`**: one rung up. Ḍaʿīf ⇒ ḥasan li-ghayrihi (good through others). Ḥasan ⇒ ṣaḥīḥ li-ghayrihi.
@@ -101,6 +102,22 @@ The uṣūl track's rule bank says a weaker challenger never displaces the incum
 
 - **`Itibar.default`**: strict, the project default (2026-10-09).
 - **`judgeRI`**, **`judgeRI_lax`**: rulings applied over the follower-aware judgement. Under lax it reduces to `judgeR`.
+
+## 8. What a verdict does not say
+
+A verdict grades the routes on file, not the truth of the words. The *Nuzha*
+says even a ruling of fabrication from a liar in the chain rests on strong
+probability and not certainty, since a habitual liar may tell the truth
+([*Nuzha*, v01:p089](https://github.com/OpenITI/0875AH/blob/5835c183b8bbf4ea454d5c1be2b168b669403771/data/0852IbnHajarCasqalani/0852IbnHajarCasqalani.NuzhatNazar/0852IbnHajarCasqalani.NuzhatNazar.Shamela0001565-ara1)).
+
+- **`verdict?`**: the kernel's verdict, or none when no route is on file. Not
+  having found a route is different from ruling that none exists.
+
+| Theorem | Plain English |
+| --- | --- |
+| `verdict?_eq_none` | The kernel gives no verdict ⟺ there is no route on file. |
+| `verdict?_cons` | With a route on file, the verdict is `judgeI`'s. |
+| `fabricated_route_inert` | Adding a fabricator's route leaves the best route as it was. |
 
 ## In one line
 

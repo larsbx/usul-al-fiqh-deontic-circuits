@@ -12,14 +12,17 @@ from pathlib import Path
 VERDICTS = ("mawdu", "daifJiddan", "daif", "hasan", "sahih")
 
 
-def agrees(c: dict, v: str) -> bool:
-    """`v` matches al-Albānī's verdict: exactly, or at most it where his term only bounds it."""
+def agrees(c: dict, v: str | None) -> bool:
+    """`v` matches al-Albānī's verdict: exactly, or at most it where his term only bounds it.
+    No verdict (`None`, an entry with no route) agrees with nothing."""
+    if v is None:
+        return False
     if c.get("albani_bound") == "upper":
         return VERDICTS.index(v) <= VERDICTS.index(c["albani"])
     return v == c["albani"]
 
 
-CLASSES = ("derivable", "missing_fact", "missing_rule", "genuine_ikhtilaf", "encoding_error", "qarina")
+CLASSES = ("derivable", "missing_fact", "missing_rule", "genuine_ikhtilaf", "encoding_error", "qarina", "no_route")
 
 
 def _link(l: dict) -> str:
@@ -67,7 +70,8 @@ def case_lean(c: dict) -> list[str]:
     att = ", ".join(f"({a}, {b})" for a, b in c.get("attacks", []))
     routes = _routes(c["turuq"])
     lines = [f"-- al-Ḍaʿīfa {c['n']}: {c['term_ar']} ({c['class']})",
-             f"#guard judgeI .strict {routes} {c.get('args', 1)} [{att}] = .{c['kernel']}"]
+             f"#guard judgeI .strict {routes} {c.get('args', 1)} [{att}] = .{c['kernel']}" if c["turuq"]
+             else "#guard verdict? .strict [] 1 [] = none  -- no route on file: the verdict is al-Albānī's"]
     if "rulings" in c:
         rs = ", ".join(f"⟨{r['arg']}, .{r['kind']}, .{r['ceiling']}⟩" for r in c["rulings"])
         lines.append(f"#guard judgeRI .strict {routes} {c.get('args', 1)} [{att}] [{rs}] = .{c['kernel_with_rulings']}"
@@ -93,7 +97,7 @@ def daifa_lean(corpus: Path) -> str:
 
 
 def coverage(cases: list[dict]) -> dict:
-    """Derivable share overall and among cases with an isnād (no-isnād cases are trivially bottom),
+    """Derivable share overall and among cases with an isnād (the kernel gives the others no verdict),
     and, reported apart (decision D2), the share reached once the critics' cited rulings are added."""
     with_isnad = [c for c in cases if c["turuq"]]
     share = lambda xs, k: round(sum(c["class"] == k for c in xs) / len(xs), 3) if xs else None
