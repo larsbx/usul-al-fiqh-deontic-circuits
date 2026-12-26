@@ -6,9 +6,9 @@
   "gate": "SHARIAH-AUTHORITY",
   "class": "C",
   "basis": [
-   "halaqa shared/STUB-CLASSIFICATION.md: usul-k/ is class C, reserved to Sharīʿah authority",
-   "ICM-H §17: research agents may classify, compare, identify uncertainty and surface questions",
-   "ICM-H §32: analytical preparation never satisfies a SHARIAH-AUTHORITY gate",
+   "halaqa.io docs/decisions.md, Normative topics: decided only by a qualified, authorized Sharīʿah scholar",
+   "halaqa.io docs/decisions.md: an agent may prepare questions and evidence for an open decision; it never answers one",
+   "halaqa.io docs/decisions.md, Normative topics: an agent's preparation never counts as that decision",
    "docs/architecture/deontic-circuits-harness.md: the LLM proposes; only human review admits"
   ],
   "this_register_may": [
@@ -17,15 +17,15 @@
    "cite an established answer from a pinned source, with its relation to the commitment",
    "offer analogies: internal ones licensed by a shared schema (qiyās), illustrative ones marked non-evidential",
    "say which formal pins change if the commitment changes",
-   "suggest the usul-k home a ruling would eventually live in"
+   "suggest the halaqa.io normative topic a ruling would eventually live in"
   ],
   "this_register_may_not": [
    "adopt an answer or rank the alternatives",
    "treat an analogy as outranking a cited text",
-   "write to halaqa shared/usul-k/",
+   "write to the normative topics in halaqa.io docs/decisions.md",
    "promote a reading past candidate"
   ],
-  "decisions": "Recorded only on a human reviewer's instruction (Review.tla: accepted ⇒ reviewedBy = human), quoted verbatim, with the date and the Lean constants that now carry the reading. A decision fixes this repository's encoding E; it does not write to halaqa shared/usul-k/, whose class-C entry still needs the SHARIAH-AUTHORITY gate there."
+  "decisions": "Recorded only on a human reviewer's instruction (Review.tla: accepted ⇒ reviewedBy = human), quoted verbatim, with the date and the Lean constants that now carry the reading. A decision fixes this repository's encoding E; it does not write to the normative topics in halaqa.io docs/decisions.md, which still need the SHARIAH-AUTHORITY gate there."
  },
  "process": {
   "note": "The review applies the project's principles to itself where this cannot deadlock (Usul.Process). Status is computed: referenced if an established answer is cited, else analogized if an internal analogy is offered, else open. Stratification is checked at the level of Lean constants: the process relies only on the undisputed core of each rule it uses (relies_on), and no live question may pin one of those constants.",
@@ -88,7 +88,7 @@
     "A presumption fixed per bāb rather than one for all claims."
    ],
    "if_changed": "Change the presumption argument of burdenOf in q10_from_presumption; the S6 pin for Q10 fails until the new presumption is stated.",
-   "route": "halaqa:shared/usul-k/evidence-order.md",
+   "route": "halaqa.io:docs/decisions.md#evidence-order",
    "status": "referenced",
    "established": [
     {
@@ -131,7 +131,7 @@
     "Only sense (ḥiss) displaces it; custom (ʿurf) does not."
    ],
    "if_changed": "returnPresumption would need a graded result (a Qawaid.Held with a Grade) instead of a Bool, and burden_after_update (Q52) would decide; the Q26/Q43 pins fail.",
-   "route": "halaqa:shared/usul-k/evidence-order.md",
+   "route": "halaqa.io:docs/decisions.md#evidence-order",
    "status": "referenced",
    "established": [
     {
@@ -178,7 +178,7 @@
     "A claim of error is inert but a retraction is not, in some domains."
    ],
    "if_changed": "A domain parameter on plead; q55_confession_absorbs then holds only for the persons domain, and a second S5 instance (without retract) is pinned for ḥudūd.",
-   "route": "halaqa:shared/usul-k/derogation.md",
+   "route": "halaqa.io:docs/decisions.md#derogation",
    "status": "referenced",
    "established": [
     {
@@ -227,7 +227,7 @@
     "Merging limited to listed kinds (ṭahāra, ḥudūd of one genus) instead of every kind."
    ],
    "if_changed": "Merges gains an intention argument or a kind whitelist; it must stay reflexive for reps_covers, and the S7 pin records whether it is still an equivalence.",
-   "route": "halaqa:shared/usul-k/operators.md",
+   "route": "halaqa.io:docs/decisions.md#operators",
    "status": "referenced",
    "established": [
     {
@@ -263,7 +263,7 @@
     "Belief matters where the actor was misled by the other party."
    ],
    "if_changed": "Ignores no longer holds; the S1 pins for Q13 and Q54 fail, which is the intended signal that a coordinate became relevant.",
-   "route": "halaqa:shared/usul-k/operators.md",
+   "route": "halaqa.io:docs/decisions.md#operators",
    "status": "referenced",
    "established": [
     {
@@ -316,7 +316,7 @@
     "Retaliation modelled inside Q15 as a derogation with its own conditions (equality, authority of the ruler)."
    ],
    "if_changed": "mayInflict gains a derogation argument; q15_ignores_received holds only off the derogation.",
-   "route": "halaqa:shared/usul-k/derogation.md",
+   "route": "halaqa.io:docs/decisions.md#derogation",
    "status": "referenced",
    "established": [
     {
@@ -359,7 +359,7 @@
     "Recourse only with the debtor's permission."
    ],
    "if_changed": "recourse gains an intention or permission argument, which becomes a second impediment or a condition in q32_is_gate; q32_never_more_than_paid must still hold.",
-   "route": "halaqa:shared/usul-k/derogation.md",
+   "route": "halaqa.io:docs/decisions.md#derogation",
    "status": "referenced",
    "established": [
     {
@@ -399,7 +399,7 @@
     "Custom also specifies (takhṣīṣ) a general legal term, which is not a fallback but a refinement."
    ],
    "if_changed": "Custom as a refinement is an S1/S3 reading (a qualifier), not S2; the Q9 pin would move schema.",
-   "route": "halaqa:shared/usul-k/specificity.md",
+   "route": "halaqa.io:docs/decisions.md#specificity",
    "status": "referenced",
    "established": [
     {
@@ -444,7 +444,7 @@
     "Division and lots ranked differently where division destroys value (e.g. an indivisible object)."
    ],
    "if_changed": "The order of sources in allocation changes; q25_lot_is_last_resort records when lots apply and fails if the order changes. A conservative refinement now exists (Usul.Refinements.allocationFull: a confused specific entitlement goes to lots whatever the divisibility; with confusion_category false it is the old reading, allocationFull_conservative); it closed four takhrīj cases. Adopting it as the reading of Q25 is the decision this question asks for.",
-   "route": "halaqa:shared/usul-k/resolution-schema.md",
+   "route": "halaqa.io:docs/decisions.md#resolution-schema",
    "status": "referenced",
    "established": [
     {
@@ -498,7 +498,7 @@
     "Ties resolved by a second criterion (e.g. precaution) instead of list order."
    ],
    "if_changed": "A partial order replaces Int; best becomes a set of maximal options, and Optimal.key_unique no longer holds, which the S8 pins expose.",
-   "route": "halaqa:shared/usul-k/resolution-schema.md",
+   "route": "halaqa.io:docs/decisions.md#resolution-schema",
    "status": "referenced",
    "established": [
     {
@@ -537,7 +537,7 @@
     "Only one step of dependence (a dependent of a proved principal), not the transitive closure."
    ],
    "if_changed": "Established becomes one step of the step relation rather than Closure; q50_follower_established then needs a proved principal.",
-   "route": "halaqa:shared/usul-k/specificity.md",
+   "route": "halaqa.io:docs/decisions.md#specificity",
    "status": "referenced",
    "established": [
     {
@@ -582,7 +582,7 @@
     "Rescission affects dependents concluded after it, which needs time on the relation."
    ],
    "if_changed": "A good-faith or time guard on builtOn; q53_rescission_inert still holds, q53_void_propagates gains a hypothesis.",
-   "route": "halaqa:shared/usul-k/derogation.md",
+   "route": "halaqa.io:docs/decisions.md#derogation",
    "status": "referenced",
    "established": [
     {
@@ -627,7 +627,7 @@
     "Takhṣīṣ admitted without a stated impediment (an exception by istiḥsān), which the repair theorem does not cover."
    ],
    "if_changed": "A policy is fixed (or the repair widened); naqd_succeeds_without_takhsis / naqd_answered_by_takhsis then decide each naqḍ, and their pins record which.",
-   "route": "halaqa:shared/usul-k/derogation.md",
+   "route": "halaqa.io:docs/decisions.md#derogation",
    "status": "referenced",
    "established": [
     {
@@ -711,7 +711,7 @@
     "Plurality refused, so ʿaks becomes a condition of every ʿilla (dawarān as a requirement)."
    ],
    "if_changed": "allowPlural is fixed; AdamTathirSucceeds then decides each objection.",
-   "route": "halaqa:shared/usul-k/resolution-schema.md",
+   "route": "halaqa.io:docs/decisions.md#resolution-schema",
    "status": "referenced",
    "established": [
     {
@@ -747,7 +747,7 @@
     "Kasr rejected because the ḥikma is not a fixed criterion (ghayr munḍabiṭa)."
    ],
    "if_changed": "An admissibility flag for kasr is added to the qiyās gate's impediments.",
-   "route": "halaqa:shared/usul-k/resolution-schema.md",
+   "route": "halaqa.io:docs/decisions.md#resolution-schema",
    "status": "referenced",
    "established": [
     {
@@ -809,7 +809,7 @@
     "The mursal accepted generally (the Mālikī position)."
    ],
    "if_changed": "acceptMursal is fixed; Recognition.accepted then decides each case.",
-   "route": "halaqa:shared/usul-k/evidence-order.md",
+   "route": "halaqa.io:docs/decisions.md#evidence-order",
    "status": "referenced",
    "established": [
     {
@@ -853,7 +853,7 @@
     "Shabah not a separate kind but folded into qiyās al-ʿilla or al-dalāla (Ibn Taymiyya), which removes the third slot."
    ],
    "if_changed": "acceptShabah is fixed, or the third slot removed; the S2 pins record the order.",
-   "route": "halaqa:shared/usul-k/evidence-order.md",
+   "route": "halaqa.io:docs/decisions.md#evidence-order",
    "status": "referenced",
    "established": [
     {
@@ -915,7 +915,7 @@
     "Naqḍ classed as manʿ (denial of the ʿilla's constancy) rather than muʿāraḍa."
    ],
    "if_changed": "Qadih.kind changes; debateGate_holds_iff is unaffected (the gate is the absence of all objections either way), kind_spec records the new placement.",
-   "route": "halaqa:shared/usul-k/resolution-schema.md",
+   "route": "halaqa.io:docs/decisions.md#resolution-schema",
    "status": "referenced",
    "established": [
     {
@@ -973,7 +973,7 @@
     "Qiyās in causes, conditions and impediments denied (al-Āmidī, Ibn al-Ḥājib)."
    ],
    "if_changed": "allowAsbab is fixed; hanbaliAdmits then decides asbāb, and no_qiyas_without_rationale is unaffected.",
-   "route": "halaqa:shared/usul-k/specificity.md",
+   "route": "halaqa.io:docs/decisions.md#specificity",
    "status": "referenced",
    "established": [
     {
@@ -1023,7 +1023,7 @@
     "Equal aṣl and ẓāhir are left as khilāf (Ibn Rajab's fourth category), not decided."
    ],
    "if_changed": "Qawaid.update's tie rule or inputs change; q52_strong_qarina_prevails changes with it. The review process's own reliance on Q11 (yaqin_doubts_inert, doubts at shakk below a certain judgement) is unaffected, since shakk is strictly below zann. A conservative refinement now exists (Usul.Refinements.zahirPrevails: on equal grades the ẓāhir prevails only where the matter has indicators; with amara true it is the old reading, zahirPrevails_conservative); it closed two takhrīj cases. Adopting it is the decision this question asks for. Since IQ-21's amendment, q52_strong_qarina_prevails is stated on strength (a suspended ẓann counts as shakk) and requires the indication not to be suspended; for unsuspended judgements it is the earlier statement (Qawaid.update_conservative).",
-   "route": "halaqa:shared/usul-k/evidence-order.md",
+   "route": "halaqa.io:docs/decisions.md#evidence-order",
    "status": "referenced",
    "established": [
     {
@@ -1069,7 +1069,7 @@
     "Ibn Taymiyya's second-order reading: the certainty acted on is knowledge that the ẓann preponderates (iʿtiqād al-rujḥān), not the ẓann itself (rujḥān al-iʿtiqād); an unknown preponderance suspends. Expressible as Refinements.yaqinForAmal, conservative over IsYaqin (yaqinForAmal_conservative)."
    ],
    "if_changed": "Grade.IsYaqin's threshold moves; every theorem taking it as hypothesis (q11_yaqin, yaqin_la_yazul_bish_shakk, yaqin_doubts_inert, Refinements.abstention_keeps_status) still holds, with a stronger hypothesis, so nothing proved is lost; fewer held judgements are protected. The review process relies on yaqin_doubts_inert only for its form (doubts at shakk are inert), which survives either threshold, so there is no bootstrap dependency. Takhrīj cases with a ẓann-grade aṣl (asl_zahir encoder) would need re-checking. Under the second-order reading Held would carry whether the preponderance is known; with it true everywhere the kernel is unchanged. Overturning is separate: a ẓann acted on is set aside only when its error is shown decisively (Refinements.zannSetAside; «الاجتهاد لا ينقض بالاجتهاد»).",
-   "route": "halaqa:shared/usul-k/evidence-order.md",
+   "route": "halaqa.io:docs/decisions.md#evidence-order",
    "status": "adopted",
    "established": [
     {
@@ -1190,7 +1190,7 @@
     "Q24 stands without the ḥadīth: al-ibāḥa al-aṣliyya for what has no protected owner (al-Saʿdī's own gloss: «ما ليس له مالك محترم») with the general rule that the earlier claim prevails (S8). The rule survives; only its cited naṣṣ is lost."
    ],
    "if_changed": "Nothing proved changes: q24_first_has_priority and q24_is_optimal do not take the ḥadīth as a hypothesis. What changes is Q24's recorded support: the Ḥanbalī fourth aṣl (alternative 1), the ibāḥa aṣliyya and S8 (alternative 3), or no textual dalīl. The question also fixes how the seam is read across tracks: whether Hadith.Verdict.Hujja is the gate for the uṣūl track's ḥadīth dalīls, or only the ḥadīth track's.",
-   "route": "halaqa:shared/usul-k/evidence-order.md",
+   "route": "halaqa.io:docs/decisions.md#evidence-order",
    "status": "adopted",
    "established": [
     {

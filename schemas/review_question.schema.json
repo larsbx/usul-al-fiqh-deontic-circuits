@@ -130,12 +130,12 @@
           },
           "route": {
             "enum": [
-              "halaqa:shared/usul-k/kernel-contract.md",
-              "halaqa:shared/usul-k/operators.md",
-              "halaqa:shared/usul-k/specificity.md",
-              "halaqa:shared/usul-k/derogation.md",
-              "halaqa:shared/usul-k/evidence-order.md",
-              "halaqa:shared/usul-k/resolution-schema.md"
+              "halaqa.io:docs/decisions.md#kernel-contract",
+              "halaqa.io:docs/decisions.md#operators",
+              "halaqa.io:docs/decisions.md#specificity",
+              "halaqa.io:docs/decisions.md#derogation",
+              "halaqa.io:docs/decisions.md#evidence-order",
+              "halaqa.io:docs/decisions.md#resolution-schema"
             ]
           },
           "status": {
