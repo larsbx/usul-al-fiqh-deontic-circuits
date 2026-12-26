@@ -100,7 +100,7 @@ def test_schemata_tags_are_pinned():
 
 
 def test_interpretive_questions_are_grounded():
-    """Each open question names tagged rules, pinned constants and a usul-k route; it decides nothing."""
+    """Each open question names tagged rules, pinned constants and a normative-topic route; it decides nothing."""
     root = Path(__file__).parents[2]
     reg = json.loads((root / "corpus/review/sadi_interpretive_questions.json").read_text())
     jsonschema.validate(reg, json.loads((root / "schemas/review_question.schema.json").read_text()))

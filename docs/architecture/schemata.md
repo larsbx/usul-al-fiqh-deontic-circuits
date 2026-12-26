@@ -44,7 +44,7 @@ A schema proves *structure*. Which coordinate a rule ignores, which source ranks
 |---|---|---|
 | Structure (laws, transport, instance-of) | Lean holds proof authority | `Usul.Schema`, `UsulTest/Schemata.lean` |
 | Bounded cross-checks | advisory oracle, never proof (`semantic-categorical-oracle/docs/authority-boundary.md`) | `Oracle.Usul.Schema`, `registry/laws.toml` spikes |
-| Interpretive commitments | class C, `SHARIAH-AUTHORITY` gate (`halaqa/shared/STUB-CLASSIFICATION.md`) | surfaced as questions, with cited established answers and analogies; never adopted |
+| Interpretive commitments | class C, `SHARIAH-AUTHORITY` gate ([halaqa.io, normative topics](https://github.com/larsbx/halaqa.io/blob/main/docs/decisions.md#normative-topics)) | surfaced as questions, with cited established answers and analogies; never adopted |
 | Admission of any reading | human review (`Review.tla`, `deontic-circuits-harness.md`) | every record stays `candidate` |
 
 So the explanations of *what each reading commits to* are not prose in this note. They are a register of review questions: [`corpus/review/sadi_interpretive_questions.json`](../../corpus/review/sadi_interpretive_questions.json), validated by `schemas/review_question.schema.json`. Each question records:
@@ -54,9 +54,9 @@ So the explanations of *what each reading commits to* are not prose in this note
 - the **commitment**, the **alternatives** found in the tradition, and what changes formally **if changed**;
 - **established** answers: the positions of the Ḥanbalī tradition the commitment should be weighed against, cited from the pinned corpus by record id (e.g. Ibn Rajab's qāʿida) or by source locator (al-Inṣāf, Iʿlām, Sharḥ al-Kawkab), each marked `agrees`, `refines`, `contradicts` or `bears-on`;
 - **analogies**: *internal* ones from another of al-Saʿdī's rules sharing the schema (qiyās: the shared schema is the ʿilla, and a transported Lean law carries the structure), and *illustrative* ones from other legal traditions, which explain but never count as evidence;
-- a suggested **route**: the halaqa `shared/usul-k/` file where an eventual ruling would live (`evidence-order`, `derogation`, `operators`, `specificity`, `resolution-schema`).
+- a suggested **route**: the [halaqa.io normative topic](https://github.com/larsbx/halaqa.io/blob/main/docs/decisions.md#normative-topics) where an eventual ruling would live (`evidence-order`, `derogation`, `operators`, `specificity`, `resolution-schema`).
 
-The register follows the halaqa rules for agents. It may classify, compare, identify uncertainty and surface questions (ICM-H §17). Citing an established answer is comparison, not adoption. It does not adopt or rank, and it does not write to `usul-k/`. Its existence does not satisfy the gate (§32). `test_interpretive_questions_are_grounded` keeps it honest: every question must name rules that actually carry the schema it cites, and every pin must be a linked constant. On the first run this test caught two errors, a wrong schema tag (Q32 is S3, not S2) and a pin that was never `#check`-ed.
+The register follows the halaqa.io rules for agents. It may classify, compare, identify uncertainty and surface questions, and never answers one. Citing an established answer is comparison, not adoption. It does not adopt or rank, and it does not write to those topics. Its existence does not satisfy the gate. `test_interpretive_questions_are_grounded` keeps it honest: every question must name rules that actually carry the schema it cites, and every pin must be a linked constant. On the first run this test caught two errors, a wrong schema tag (Q32 is S3, not S2) and a pin that was never `#check`-ed.
 
 When a question is answered under the gate, the reading changes, its pins fail, and the change is made deliberately: the reading, its pin and, if the shape changes, its tag.
 
