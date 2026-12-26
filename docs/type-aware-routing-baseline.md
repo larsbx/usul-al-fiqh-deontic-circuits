@@ -125,8 +125,8 @@ PYTHONPATH=pipeline python -m usul_corpus.signature_routing . --classical-only -
 PYTHONPATH=pipeline python -m pytest pipeline/tests/test_signature_routing.py pipeline/tests/test_routing.py -q
 ```
 
-For the full original OOD comparison, build the pinned Arabic answers with
-`python -m usul_corpus fatawa --lang ar` (from `pipeline`) and run without `--classical-only`.
+For the full original OOD comparison, put the pinned Arabic answers in
+`data/islamqa/answers` (see [fatawa-oracle.md](architecture/fatawa-oracle.md)) and run without `--classical-only`.
 Review the resulting report before replacing the explicitly partial artifact.
 Regressions cover strict types, unknown fields, held-out field isolation,
 lexical equivalence at zero weight, conservative selection on ties, deterministic

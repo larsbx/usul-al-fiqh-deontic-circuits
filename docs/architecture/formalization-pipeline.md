@@ -145,11 +145,11 @@ of an earlier pin) is fetched again; without it, that file fails. CI caches
 page) is fetched once, resuming from its `.part` checkpoint if a run stops; a
 checkpoint resumes only under the pin it was started for (`.part.pin`).
 
-Tests that need SWI-Prolog or the IslamQA answers (`make fatawa`) take the `swipl` and
+Tests that need SWI-Prolog or the IslamQA answers (private, see [fatawa-oracle.md](fatawa-oracle.md)) take the `swipl` and
 `islamqa_answers` fixtures (`pipeline/tests/conftest.py`): skipped where absent,
 a failure where `USUL_REQUIRE` names them. CI sets `USUL_REQUIRE=swipl,islamqa`,
-installs SWI-Prolog in the corpus job, and fetches the pinned Arabic dump from its
-publisher (then caches the answers built from it).
+installs SWI-Prolog in the corpus job, and checks out the pinned Arabic answers
+from the private data repository.
 
 The same job also runs two focused integration gates on Ubuntu 24.04 with
 `swi-prolog-nox` (SWI 9+; locally replayed with 9.0.4):

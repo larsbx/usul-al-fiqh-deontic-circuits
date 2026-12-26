@@ -11,11 +11,13 @@ https://files.zadapps.info/m.islamqa.info/dumps/manifest.json
 The pinned snapshot (`dumps/2026-10-04-220000`, all 17 languages, sha256 per file) is in [`corpus/fatawa/sources.json`](../../corpus/fatawa/sources.json).
 
 ```text
-corpus/fatawa/sources.json ──make fatawa──▶ data/islamqa/raw/islamqa-<lang>.ndjson.gz      (local; fetched only if absent; sha256-checked)
+corpus/fatawa/sources.json ──make fatawa──▶ data/islamqa/raw/islamqa-<lang>.ndjson.gz      (local; sha256-checked)
                                           └▶ data/islamqa/answers/islamqa-<lang>.jsonl.gz  (local; byte-deterministic)
 ```
 
-`data/islamqa` is git-ignored and never committed. `make fatawa` fetches the pinned dumps from the publisher and rebuilds the same bytes; for one language, run `cd pipeline && python3 -m usul_corpus fatawa --lang ar`. Read the answers with:
+`data/islamqa` is git-ignored and never committed. **The publisher no longer serves this snapshot (404, seen 2026-12-25)**, so the files are kept in the private repository `larsbx/usul-islamqa-data`, which has the same layout. To run locally, copy its folders into `data/islamqa`; `make fatawa` then rebuilds the same answers from `raw/`.
+
+CI reads only the Arabic answers, at a pinned commit, through [`.github/actions/islamqa-answers`](../../.github/actions/islamqa-answers/action.yml). It needs a read-only deploy key for that repository, saved here as the secret `ISLAMQA_DATA_KEY` (for Actions, and for Dependabot if its pull requests should pass). Read the answers with:
 
 ```python
 import gzip, json

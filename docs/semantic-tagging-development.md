@@ -35,10 +35,10 @@ The existing scholarly and formal acceptance gates remain necessary.
 
 ## Reproduce
 
-From the repository root (the first command fetches the pinned Arabic archive):
+From the repository root with the pinned Arabic answers in `data/islamqa/answers`
+(see [fatawa-oracle.md](architecture/fatawa-oracle.md)):
 
 ```sh
-(cd pipeline && python -m usul_corpus fatawa --lang ar)
 PYTHONPATH=pipeline python -m usul_corpus.semantic_tags . corpus/fatawa/semantic-tags-development.json
 PYTHONPATH=pipeline python -m usul_corpus.semantic_tags . corpus/fatawa/semantic-tags-development.json --check
 PYTHONPATH=pipeline python -m usul_corpus.semantic_propositions .
